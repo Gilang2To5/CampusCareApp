@@ -1,0 +1,324 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>CampusCare - Kelola User & Teknisi</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config={theme:{extend:{colors:{'primary':'#004ac6','primary-container':'#2563eb','on-primary':'#ffffff','on-primary-container':'#eeefff','on-primary-fixed':'#00174b','on-primary-fixed-variant':'#003ea8','secondary':'#565e74','secondary-container':'#dae2fd','secondary-fixed':'#dae2fd','on-secondary-fixed':'#131b2e','on-secondary-fixed-variant':'#3f465c','on-secondary-container':'#5c647a','tertiary':'#943700','tertiary-container':'#bc4800','tertiary-fixed':'#ffdbcd','error':'#ba1a1a','surface':'#f8f9ff','surface-bright':'#f8f9ff','surface-dim':'#cbdbf5','surface-container':'#e5eeff','surface-container-low':'#eff4ff','surface-container-high':'#dce9ff','surface-container-highest':'#d3e4fe','surface-container-lowest':'#ffffff','surface-variant':'#d3e4fe','on-surface':'#0b1c30','on-surface-variant':'#434655','on-background':'#0b1c30','outline':'#737686','outline-variant':'#c3c6d7','primary-fixed':'#dbe1ff','primary-fixed-dim':'#b4c5ff','background':'#f8f9ff','inverse-surface':'#213145'},spacing:{md:'1rem',gutter:'1.5rem',xl:'2rem','2xl':'3rem',sm:'0.5rem',xs:'0.25rem',lg:'1.5rem'},fontSize:{'headline-lg':['32px',{lineHeight:'40px',letterSpacing:'-0.01em',fontWeight:'600'}],'label-md':['14px',{lineHeight:'20px',letterSpacing:'0.01em',fontWeight:'500'}],'body-lg':['18px',{lineHeight:'28px',fontWeight:'400'}],'body-sm':['14px',{lineHeight:'20px',fontWeight:'400'}],'body-md':['16px',{lineHeight:'24px',fontWeight:'400'}],'label-sm':['12px',{lineHeight:'16px',fontWeight:'600'}],'display-lg':['48px',{lineHeight:'56px',letterSpacing:'-0.02em',fontWeight:'700'}],'headline-sm':['20px',{lineHeight:'28px',fontWeight:'600'}],'headline-md':['24px',{lineHeight:'32px',fontWeight:'600'}]}}}}
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .modal { transition: opacity 0.3s; }
+        .modal-content { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        .modal.open { opacity: 1; pointer-events: auto; }
+        .modal.open .modal-content { transform: scale(1) translateY(0); }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-on-surface">
+    <div class="flex min-h-screen">
+        <aside id="main-sidebar" class="flex flex-col h-screen py-lg fixed left-0 top-0 w-[280px] bg-on-secondary-fixed shadow-sm z-[60] transform -translate-x-full md:translate-x-0 transition-transform duration-300">
+            <div class="px-gutter mb-xl">
+                <div class="flex items-center gap-sm">
+                    <div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-white">domain</span></div>
+                    <div><h1 class="text-headline-sm font-black text-primary-fixed">CampusCare</h1><p class="text-label-sm text-surface-variant opacity-70">Admin Portal</p></div>
+                </div>
+            </div>
+            <nav class="flex-1 flex flex-col gap-1 px-md" id="nav-links">
+                <a class="flex items-center gap-md text-surface-variant hover:text-white hover:bg-on-secondary-fixed-variant px-4 py-3 transition-all rounded-md" href="/dashboard-admin"><span class="material-symbols-outlined">dashboard</span><span class="text-label-md">Dashboard</span></a>
+                <a class="flex items-center gap-md text-surface-variant hover:text-white hover:bg-on-secondary-fixed-variant px-4 py-3 transition-all rounded-md" href="/manage-reports"><span class="material-symbols-outlined">description</span><span class="text-label-md">Kelola Laporan</span></a>
+                <a id="nav-users" class="flex items-center gap-md text-surface-variant hover:text-white hover:bg-on-secondary-fixed-variant px-4 py-3 transition-all rounded-md" href="/manage-users"><span class="material-symbols-outlined">group</span><span class="text-label-md">Kelola User</span></a>
+                <a id="nav-techs" class="flex items-center gap-md text-surface-variant hover:text-white hover:bg-on-secondary-fixed-variant px-4 py-3 transition-all rounded-md" href="/manage-technicians"><span class="material-symbols-outlined">engineering</span><span class="text-label-md">Kelola Teknisi</span></a>
+                <a class="flex items-center gap-md text-surface-variant hover:text-white hover:bg-on-secondary-fixed-variant px-4 py-3 transition-all rounded-md" href="/analytics"><span class="material-symbols-outlined">analytics</span><span class="text-label-md">Analitik</span></a>
+                <div class="my-2 border-t border-on-secondary-fixed-variant/50"></div>
+                <a class="flex items-center gap-md text-surface-variant hover:bg-error/10 px-4 py-3 transition-all rounded-md cursor-pointer" data-action="logout">
+                    <span class="material-symbols-outlined text-error">logout</span>
+                    <span class="text-label-md text-error font-bold">Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="flex-1 md:ml-[280px] min-h-screen min-w-0">
+            <header class="bg-surface border-b border-outline-variant h-16 flex items-center sticky top-0 z-40">
+                <div class="flex justify-between items-center w-full px-gutter max-w-7xl mx-auto">
+                    <button id="sidebar-toggle" class="md:hidden p-2 -ml-2 text-on-surface hover:bg-surface-variant rounded-full transition-colors mr-2">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                    <h2 class="text-headline-sm text-on-surface" id="pageTitle">Manajemen Pengguna</h2>
+                    <div class="hidden sm:flex items-center gap-2 bg-surface-bright px-4 py-1.5 rounded-full border border-outline-variant shadow-sm mr-auto ml-4">
+                        <span class="material-symbols-outlined text-[20px]" id="live-greeting-icon">routine</span>
+                        <div class="flex flex-col">
+                            <span class="text-[12px] font-bold text-on-surface leading-none mb-0.5" id="live-greeting">Selamat Datang,</span>
+                            <span class="text-[10px] font-medium text-on-surface-variant leading-none"><span id="live-date">Memuat tanggal...</span> • <span id="live-time">--:--</span></span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-md ml-auto">
+                        <button onclick="openUserModal()" class="h-[38px] px-4 bg-primary text-white rounded shadow-sm hover:bg-primary/90 transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[18px]">add</span> <span class="hidden sm:inline">Tambah Data</span>
+                        </button>
+                        <div class="h-8 w-[1px] bg-outline-variant ml-2"></div>
+                        <div class="flex items-center gap-sm">
+                            <div class="text-right hidden sm:block">
+                                <p class="text-label-md text-on-surface leading-none" data-user-name>Administrator</p>
+                                <p class="text-label-sm text-on-surface-variant" data-user-role>Admin</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-bold" id="user-avatar">A</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="p-gutter max-w-7xl mx-auto space-y-md">
+                <div class="bg-white p-md rounded-lg border border-outline-variant shadow-sm flex flex-wrap gap-4 items-end">
+                    <div class="flex-1 min-w-[200px]">
+                        <div class="relative">
+                            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+                            <input type="text" id="searchFilter" class="w-full pl-10 pr-3 py-2 rounded border border-outline-variant text-body-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Cari nama, email, NIM..." />
+                        </div>
+                    </div>
+                    <button onclick="fetchUsers()" class="h-[38px] px-4 bg-surface-container text-on-surface rounded border border-outline-variant hover:bg-surface-variant transition-colors flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[18px]">search</span> Cari
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-lg border border-outline-variant shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-surface-bright border-b border-outline-variant">
+                                <tr>
+                                    <th class="px-md py-3 text-label-sm text-on-surface-variant uppercase">Nama & Kontak</th>
+                                    <th class="px-md py-3 text-label-sm text-on-surface-variant uppercase">Peran / Divisi</th>
+                                    <th class="px-md py-3 text-label-sm text-on-surface-variant uppercase">Status</th>
+                                    <th class="px-md py-3 text-label-sm text-on-surface-variant uppercase text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-outline-variant" id="users-table">
+                                <tr><td colspan="4" class="p-8 text-center text-on-surface-variant">Memuat data...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal User Form -->
+    <div id="userModal" class="fixed inset-0 z-[100] bg-on-background/50 backdrop-blur-sm opacity-0 pointer-events-none modal flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-lg modal-content scale-95 translate-y-4 flex flex-col max-h-[90vh]">
+            <div class="p-md border-b border-outline-variant flex justify-between items-center">
+                <h3 class="text-headline-sm" id="modalTitle">Tambah Pengguna</h3>
+                <button onclick="closeModal('userModal')" class="text-outline hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <form id="userForm" class="flex flex-col flex-1 overflow-hidden">
+                <div class="p-md overflow-y-auto space-y-4 flex-1">
+                    <input type="hidden" id="userId" />
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex flex-col gap-1">
+                            <label class="text-label-sm text-on-surface">Nama Lengkap*</label>
+                            <input type="text" id="fullname" required class="w-full h-10 pl-3 pr-10 rounded border border-outline-variant text-body-sm focus:border-primary focus:ring-1 focus:ring-primary" />
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label class="text-label-sm text-on-surface">Email*</label>
+                            <input type="email" id="email" required class="w-full h-10 pl-3 pr-10 rounded border border-outline-variant text-body-sm focus:border-primary focus:ring-1 focus:ring-primary" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex flex-col gap-1">
+                            <label class="text-label-sm text-on-surface">Role*</label>
+                            <select id="role" required class="w-full h-10 pl-3 pr-10 rounded border border-outline-variant text-body-sm focus:border-primary focus:ring-1 focus:ring-primary" onchange="toggleDivisi(this.value)">
+                                <option value="mahasiswa">Mahasiswa</option>
+                                <option value="teknisi">Teknisi</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col gap-1" id="divisiContainer" style="display:none;">
+                            <label class="text-label-sm text-on-surface">Divisi Teknisi</label>
+                            <input type="text" id="division" placeholder="Contoh: IT, Listrik" class="w-full h-10 pl-3 pr-10 rounded border border-outline-variant text-body-sm focus:border-primary focus:ring-1 focus:ring-primary" />
+                        </div>
+                        <div class="flex flex-col gap-1" id="nimContainer">
+                            <label class="text-label-sm text-on-surface">NIM (Khusus Mahasiswa)</label>
+                            <input type="text" id="nim" class="w-full h-10 pl-3 pr-10 rounded border border-outline-variant text-body-sm focus:border-primary focus:ring-1 focus:ring-primary" />
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <label class="text-label-sm text-on-surface">Password <span id="passHint" class="text-outline font-normal text-[11px]">(Kosongkan jika tidak ingin diubah)</span></label>
+                        <input type="password" id="password" class="w-full h-10 pl-3 pr-10 rounded border border-outline-variant text-body-sm focus:border-primary focus:ring-1 focus:ring-primary" />
+                    </div>
+                </div>
+                <div class="p-md border-t border-outline-variant bg-surface flex justify-end gap-3 rounded-b-xl">
+                    <button type="button" onclick="closeModal('userModal')" class="px-4 py-2 rounded text-label-md border border-outline-variant hover:bg-surface-container">Batal</button>
+                    <button type="submit" id="saveBtn" class="px-4 py-2 rounded text-label-md bg-primary text-white hover:bg-primary/90 shadow-sm flex items-center gap-2">
+                        Simpan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script>
+        if (!requireAuth(['admin'])) {}
+
+        // Determine mode based on URL (reusing this file for both users and technicians)
+        const isTechMode = window.location.pathname.includes('manage-technicians');
+        const defaultRole = isTechMode ? 'teknisi' : 'mahasiswa';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('pageTitle').textContent = isTechMode ? 'Kelola Teknisi' : 'Kelola Pengguna';
+            
+            // Set active nav
+            if(isTechMode) {
+                document.getElementById('nav-techs').classList.replace('text-surface-variant', 'bg-primary-container');
+                document.getElementById('nav-techs').classList.replace('hover:bg-on-secondary-fixed-variant', 'text-on-primary-container');
+                document.getElementById('nav-techs').classList.add('border-l-4', 'border-primary');
+            } else {
+                document.getElementById('nav-users').classList.replace('text-surface-variant', 'bg-primary-container');
+                document.getElementById('nav-users').classList.replace('hover:bg-on-secondary-fixed-variant', 'text-on-primary-container');
+                document.getElementById('nav-users').classList.add('border-l-4', 'border-primary');
+            }
+
+            fetchUsers();
+        });
+
+        async function fetchUsers() {
+            const search = document.getElementById('searchFilter').value;
+            let query = '?';
+            if (isTechMode) query += 'role=teknisi&';
+            if (search) query += `search=${search}`;
+
+            const tbody = document.getElementById('users-table');
+            tbody.innerHTML = '<tr><td colspan="4" class="p-8 text-center text-on-surface-variant"><span class="material-symbols-outlined animate-spin text-3xl">refresh</span></td></tr>';
+
+            const res = await api.get(`/users${query}`);
+            if (res.success) {
+                if (res.data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" class="p-8 text-center text-on-surface-variant">Tidak ada data ditemukan.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = res.data.map(u => `
+                    <tr class="hover:bg-surface-bright transition-colors">
+                        <td class="px-md py-3">
+                            <div class="text-body-sm font-medium text-on-surface">${u.fullname}</div>
+                            <div class="text-label-sm text-on-surface-variant">${u.email} ${u.phone ? `â€¢ ${u.phone}` : ''}</div>
+                        </td>
+                        <td class="px-md py-3">
+                            <span class="inline-flex items-center px-2 py-1 rounded bg-surface-container text-xs font-semibold capitalize border border-outline-variant">
+                                ${u.role}
+                            </span>
+                            ${u.role === 'teknisi' && u.division ? `<div class="text-label-sm text-on-surface-variant mt-1">${u.division}</div>` : ''}
+                            ${u.role === 'mahasiswa' && u.nim ? `<div class="text-label-sm text-on-surface-variant mt-1">NIM: ${u.nim}</div>` : ''}
+                        </td>
+                        <td class="px-md py-3">
+                            ${u.is_active 
+                                ? '<span class="px-2 py-1 rounded-full bg-green-100 text-green-800 text-[10px] font-bold uppercase">Aktif</span>' 
+                                : '<span class="px-2 py-1 rounded-full bg-red-100 text-red-800 text-[10px] font-bold uppercase">Non-aktif</span>'}
+                        </td>
+                        <td class="px-md py-3 text-right">
+                            <button onclick='editUser(${JSON.stringify(u)})' class="p-1 rounded text-primary hover:bg-surface-container transition-colors" title="Edit">
+                                <span class="material-symbols-outlined text-[20px]">edit</span>
+                            </button>
+                            ${u.is_active ? `
+                                <button onclick="deactivateUser(${u.id})" class="p-1 rounded text-error hover:bg-red-50 transition-colors" title="Non-aktifkan">
+                                    <span class="material-symbols-outlined text-[20px]">block</span>
+                                </button>
+                            ` : ''}
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function toggleDivisi(role) {
+            document.getElementById('divisiContainer').style.display = role === 'teknisi' ? 'flex' : 'none';
+            document.getElementById('nimContainer').style.display = role === 'mahasiswa' ? 'flex' : 'none';
+        }
+
+        function openUserModal() {
+            document.getElementById('userForm').reset();
+            document.getElementById('userId').value = '';
+            document.getElementById('role').value = defaultRole;
+            document.getElementById('modalTitle').textContent = isTechMode ? 'Tambah Teknisi' : 'Tambah Pengguna';
+            document.getElementById('passHint').style.display = 'none';
+            document.getElementById('password').required = true;
+            toggleDivisi(defaultRole);
+            document.getElementById('userModal').classList.add('open');
+        }
+
+        function editUser(user) {
+            document.getElementById('userForm').reset();
+            document.getElementById('userId').value = user.id;
+            document.getElementById('fullname').value = user.fullname;
+            document.getElementById('email').value = user.email;
+            document.getElementById('role').value = user.role;
+            document.getElementById('division').value = user.division || '';
+            document.getElementById('nim').value = user.nim || '';
+            
+            document.getElementById('modalTitle').textContent = 'Edit Pengguna';
+            document.getElementById('passHint').style.display = 'inline';
+            document.getElementById('password').required = false; // Optional on edit
+            
+            toggleDivisi(user.role);
+            document.getElementById('userModal').classList.add('open');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+        }
+
+        document.getElementById('userForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('userId').value;
+            const data = {
+                fullname: document.getElementById('fullname').value,
+                email: document.getElementById('email').value,
+                role: document.getElementById('role').value,
+                division: document.getElementById('division').value,
+                nim: document.getElementById('nim').value,
+            };
+            const pwd = document.getElementById('password').value;
+            if (pwd) data.password = pwd;
+
+            const btn = document.getElementById('saveBtn');
+            setLoading(btn, true);
+
+            let res;
+            if (id) {
+                res = await api.put(`/users/${id}`, data);
+            } else {
+                res = await api.post('/users', data);
+            }
+
+            setLoading(btn, false, 'Simpan');
+
+            if (res.success) {
+                showToast(res.message, 'success');
+                closeModal('userModal');
+                fetchUsers();
+            } else {
+                showToast(res.message, 'error');
+            }
+        });
+
+        async function deactivateUser(id) {
+            if (confirm('Yakin ingin menonaktifkan pengguna ini?')) {
+                const res = await api.delete(`/users/${id}`);
+                if (res.success) {
+                    showToast('Pengguna dinonaktifkan', 'success');
+                    fetchUsers();
+                }
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+
+

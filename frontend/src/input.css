@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+@layer base {
+    body {
+        font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        vertical-align: middle;
+    }
+}
+
+@layer components {
+    /* Glass card effect */
+    .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    /* Login card shadow */
+    .login-card {
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    }
+
+    /* Form input focus */
+    .form-input-focus:focus {
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    }
+
+    /* Status badges */
+    .badge {
+        @apply px-3 py-1 rounded-full text-label-sm font-semibold inline-flex items-center gap-1;
+    }
+    .badge-pending {
+        @apply bg-blue-100 text-blue-800;
+    }
+    .badge-progress {
+        @apply bg-yellow-100 text-yellow-800;
+    }
+    .badge-completed {
+        @apply bg-green-100 text-green-800;
+    }
+    .badge-rejected {
+        @apply bg-red-100 text-red-800;
+    }
+    .badge-darurat {
+        @apply bg-red-100 text-red-800;
+    }
+    .badge-tinggi {
+        @apply bg-orange-100 text-orange-800;
+    }
+    .badge-sedang {
+        @apply bg-yellow-100 text-yellow-800;
+    }
+    .badge-rendah {
+        @apply bg-green-100 text-green-800;
+    }
+
+    /* Donut chart */
+    .donut-segment {
+        transition: stroke-dashoffset 0.3s ease;
+        cursor: pointer;
+    }
+    .donut-segment:hover {
+        stroke-width: 12;
+    }
+
+    /* Toast notification */
+    .toast {
+        @apply fixed top-4 right-4 z-[100] px-6 py-4 rounded-lg shadow-xl text-white text-body-sm;
+        animation: slideIn 0.3s ease-out;
+    }
+    .toast-success { @apply bg-green-600; }
+    .toast-error { @apply bg-red-600; }
+    .toast-info { @apply bg-blue-600; }
+
+    @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* Sidebar active nav */
+    .nav-active {
+        @apply bg-primary-container text-on-primary-container border-l-4 border-primary;
+    }
+
+    /* Card hover */
+    .stat-card {
+        @apply bg-white p-6 rounded-lg border border-outline-variant shadow-sm hover:shadow-md transition-all duration-200;
+    }
+    .stat-card:hover {
+        transform: translateY(-2px);
+    }
+}

@@ -1,0 +1,191 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>CampusCare - Analitik Sistem</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config={theme:{extend:{colors:{'primary':'#004ac6','primary-container':'#2563eb','on-primary':'#ffffff','on-primary-container':'#eeefff','on-primary-fixed':'#00174b','on-primary-fixed-variant':'#003ea8','secondary':'#565e74','secondary-container':'#dae2fd','secondary-fixed':'#dae2fd','on-secondary-fixed':'#131b2e','on-secondary-fixed-variant':'#3f465c','on-secondary-container':'#5c647a','tertiary':'#943700','tertiary-container':'#bc4800','tertiary-fixed':'#ffdbcd','error':'#ba1a1a','surface':'#f8f9ff','surface-bright':'#f8f9ff','surface-dim':'#cbdbf5','surface-container':'#e5eeff','surface-container-low':'#eff4ff','surface-container-high':'#dce9ff','surface-container-highest':'#d3e4fe','surface-container-lowest':'#ffffff','surface-variant':'#d3e4fe','on-surface':'#0b1c30','on-surface-variant':'#434655','on-background':'#0b1c30','outline':'#737686','outline-variant':'#c3c6d7','primary-fixed':'#dbe1ff','primary-fixed-dim':'#b4c5ff','background':'#f8f9ff','inverse-surface':'#213145'},spacing:{md:'1rem',gutter:'1.5rem',xl:'2rem','2xl':'3rem',sm:'0.5rem',xs:'0.25rem',lg:'1.5rem'},fontSize:{'headline-lg':['32px',{lineHeight:'40px',letterSpacing:'-0.01em',fontWeight:'600'}],'label-md':['14px',{lineHeight:'20px',letterSpacing:'0.01em',fontWeight:'500'}],'body-lg':['18px',{lineHeight:'28px',fontWeight:'400'}],'body-sm':['14px',{lineHeight:'20px',fontWeight:'400'}],'body-md':['16px',{lineHeight:'24px',fontWeight:'400'}],'label-sm':['12px',{lineHeight:'16px',fontWeight:'600'}],'display-lg':['48px',{lineHeight:'56px',letterSpacing:'-0.02em',fontWeight:'700'}],'headline-sm':['20px',{lineHeight:'28px',fontWeight:'600'}],'headline-md':['24px',{lineHeight:'32px',fontWeight:'600'}]}}}}
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-on-surface">
+    <div class="flex min-h-screen">
+        <aside id="main-sidebar" class="flex flex-col h-screen py-lg fixed left-0 top-0 w-[280px] bg-on-secondary-fixed shadow-sm z-[60] transform -translate-x-full md:translate-x-0 transition-transform duration-300">
+            <div class="px-gutter mb-xl">
+                <div class="flex items-center gap-sm">
+                    <div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-white">domain</span></div>
+                    <div><h1 class="text-headline-sm font-black text-primary-fixed">CampusCare</h1><p class="text-label-sm text-surface-variant opacity-70">Admin Portal</p></div>
+                </div>
+            </div>
+            <nav class="flex-1 flex flex-col gap-1 px-md">
+                <a class="flex items-center gap-md text-surface-variant hover:text-white hover:bg-on-secondary-fixed-variant px-4 py-3 transition-all rounded-md" href="/dashboard-admin"><span class="material-symbols-outlined">dashboard</span><span class="text-label-md">Dashboard</span></a>
+                <a class="flex items-center gap-md text-surface-variant hover:text-white hover:bg-on-secondary-fixed-variant px-4 py-3 transition-all rounded-md" href="/manage-reports"><span class="material-symbols-outlined">description</span><span class="text-label-md">Kelola Laporan</span></a>
+                <a class="flex items-center gap-md text-surface-variant hover:text-white hover:bg-on-secondary-fixed-variant px-4 py-3 transition-all rounded-md" href="/manage-users"><span class="material-symbols-outlined">group</span><span class="text-label-md">Kelola User</span></a>
+                <a class="flex items-center gap-md text-surface-variant hover:text-white hover:bg-on-secondary-fixed-variant px-4 py-3 transition-all rounded-md" href="/manage-technicians"><span class="material-symbols-outlined">engineering</span><span class="text-label-md">Kelola Teknisi</span></a>
+                <a class="flex items-center gap-md bg-primary-container text-on-primary-container border-l-4 border-primary px-4 py-3 rounded-r-md" href="/analytics"><span class="material-symbols-outlined">analytics</span><span class="text-label-md">Analitik</span></a>
+                <div class="my-2 border-t border-on-secondary-fixed-variant/50"></div>
+                <a class="flex items-center gap-md text-surface-variant hover:bg-error/10 px-4 py-3 transition-all rounded-md cursor-pointer" data-action="logout">
+                    <span class="material-symbols-outlined text-error">logout</span>
+                    <span class="text-label-md text-error font-bold">Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="flex-1 md:ml-[280px] min-h-screen min-w-0">
+            <header class="bg-surface border-b border-outline-variant h-16 flex items-center sticky top-0 z-40">
+                <div class="flex justify-between items-center w-full px-gutter max-w-7xl mx-auto">
+                    <button id="sidebar-toggle" class="md:hidden p-2 -ml-2 text-on-surface hover:bg-surface-variant rounded-full transition-colors mr-2">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                    <h2 class="text-headline-sm text-on-surface">Laporan Analitik</h2>
+                    <div class="hidden sm:flex items-center gap-2 bg-surface-bright px-4 py-1.5 rounded-full border border-outline-variant shadow-sm mr-auto ml-4">
+                        <span class="material-symbols-outlined text-[20px]" id="live-greeting-icon">routine</span>
+                        <div class="flex flex-col">
+                            <span class="text-[12px] font-bold text-on-surface leading-none mb-0.5" id="live-greeting">Selamat Datang,</span>
+                            <span class="text-[10px] font-medium text-on-surface-variant leading-none"><span id="live-date">Memuat tanggal...</span> • <span id="live-time">--:--</span></span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-md ml-auto">
+                        <button onclick="window.print()" class="h-[38px] px-4 bg-surface-container text-on-surface rounded shadow-sm hover:bg-surface-variant transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[18px]">print</span> <span class="hidden sm:inline">Cetak</span>
+                        </button>
+                        <div class="h-8 w-[1px] bg-outline-variant ml-2"></div>
+                        <div class="flex items-center gap-sm">
+                            <div class="text-right hidden sm:block">
+                                <p class="text-label-md text-on-surface leading-none" data-user-name>Administrator</p>
+                                <p class="text-label-sm text-on-surface-variant" data-user-role>Admin</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-bold" id="user-avatar">A</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="p-gutter max-w-7xl mx-auto space-y-lg">
+                <div>
+                    <h2 class="text-headline-lg text-on-surface">Statistik Kinerja</h2>
+                    <p class="text-body-md text-on-surface-variant">Statistik pelaporan dan kinerja teknisi.</p>
+                </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+                <!-- Status Chart -->
+                <div class="bg-white p-lg rounded-lg border border-outline-variant shadow-sm h-[400px]">
+                    <h3 class="text-label-md font-bold mb-4">Distribusi Status Laporan</h3>
+                    <div class="relative h-[300px] w-full flex items-center justify-center">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Category Chart -->
+                <div class="bg-white p-lg rounded-lg border border-outline-variant shadow-sm h-[400px]">
+                    <h3 class="text-label-md font-bold mb-4">Laporan Berdasarkan Kategori</h3>
+                    <div class="relative h-[300px] w-full flex items-center justify-center">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Technician Perf -->
+                <div class="bg-white p-lg rounded-lg border border-outline-variant shadow-sm md:col-span-2">
+                    <h3 class="text-label-md font-bold mb-4">Kinerja Teknisi (Selesai vs Total)</h3>
+                    <div class="relative h-[350px] w-full">
+                        <canvas id="techChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script>
+        if (!requireAuth(['admin'])) {}
+
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = '#434655';
+
+        async function initCharts() {
+            // Status Chart
+            const statRes = await api.get('/analytics/overview');
+            if (statRes.success && statRes.data.byStatus) {
+                const data = statRes.data.byStatus;
+                new Chart(document.getElementById('statusChart'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: data.map(d => d.status),
+                        datasets: [{
+                            data: data.map(d => d.count),
+                            backgroundColor: ['#2563eb', '#eab308', '#f97316', '#22c55e', '#ef4444', '#8b5cf6'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right' } } }
+                });
+            }
+
+            // Category Chart
+            const catRes = await api.get('/analytics/by-category');
+            if (catRes.success) {
+                const data = catRes.data;
+                new Chart(document.getElementById('categoryChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: data.map(d => d.category),
+                        datasets: [{
+                            label: 'Jumlah Laporan',
+                            data: data.map(d => d.count),
+                            backgroundColor: '#004ac6',
+                            borderRadius: 4
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+                });
+            }
+
+            // Technician Performance
+            const techRes = await api.get('/analytics/technician-performance');
+            if (techRes.success) {
+                const data = techRes.data;
+                new Chart(document.getElementById('techChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: data.map(d => d.technician_name),
+                        datasets: [
+                            {
+                                label: 'Tugas Selesai',
+                                data: data.map(d => d.completed_tasks),
+                                backgroundColor: '#22c55e',
+                                borderRadius: 4
+                            },
+                            {
+                                label: 'Total Tugas',
+                                data: data.map(d => d.total_tasks),
+                                backgroundColor: '#dce9ff',
+                                borderRadius: 4
+                            }
+                        ]
+                    },
+                    options: { 
+                        responsive: true, 
+                        maintainAspectRatio: false, 
+                        scales: { y: { beginAtZero: true } },
+                        plugins: { tooltip: { mode: 'index', intersect: false } }
+                    }
+                });
+            }
+        }
+
+        initCharts();
+    </script>
+</body>
+</html>
+
+
+

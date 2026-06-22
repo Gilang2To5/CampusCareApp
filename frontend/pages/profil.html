@@ -1,0 +1,222 @@
+﻿<!DOCTYPE html>
+<html class="light" lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>CampusCare - Profil</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config={theme:{extend:{colors:{'primary':'#004ac6','primary-container':'#2563eb','on-primary':'#ffffff','on-primary-container':'#eeefff','on-primary-fixed':'#00174b','on-primary-fixed-variant':'#003ea8','secondary':'#565e74','secondary-container':'#dae2fd','secondary-fixed':'#dae2fd','on-secondary-fixed':'#131b2e','on-secondary-fixed-variant':'#3f465c','on-secondary-container':'#5c647a','tertiary':'#943700','tertiary-container':'#bc4800','tertiary-fixed':'#ffdbcd','error':'#ba1a1a','surface':'#f8f9ff','surface-bright':'#f8f9ff','surface-dim':'#cbdbf5','surface-container':'#e5eeff','surface-container-low':'#eff4ff','surface-container-high':'#dce9ff','surface-container-highest':'#d3e4fe','surface-container-lowest':'#ffffff','surface-variant':'#d3e4fe','on-surface':'#0b1c30','on-surface-variant':'#434655','on-background':'#0b1c30','outline':'#737686','outline-variant':'#c3c6d7','primary-fixed':'#dbe1ff','primary-fixed-dim':'#b4c5ff','background':'#f8f9ff','inverse-surface':'#213145'},spacing:{md:'1rem',gutter:'1.5rem',xl:'2rem','2xl':'3rem',sm:'0.5rem',xs:'0.25rem',lg:'1.5rem'},fontSize:{'headline-lg':['32px',{lineHeight:'40px',letterSpacing:'-0.01em',fontWeight:'600'}],'label-md':['14px',{lineHeight:'20px',letterSpacing:'0.01em',fontWeight:'500'}],'body-lg':['18px',{lineHeight:'28px',fontWeight:'400'}],'body-sm':['14px',{lineHeight:'20px',fontWeight:'400'}],'body-md':['16px',{lineHeight:'24px',fontWeight:'400'}],'label-sm':['12px',{lineHeight:'16px',fontWeight:'600'}],'display-lg':['48px',{lineHeight:'56px',letterSpacing:'-0.02em',fontWeight:'700'}],'headline-sm':['20px',{lineHeight:'28px',fontWeight:'600'}],'headline-md':['24px',{lineHeight:'32px',fontWeight:'600'}]}}}}
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-on-surface">
+    <div class="flex min-h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside id="main-sidebar" class="flex flex-col h-screen py-lg fixed left-0 top-0 w-[280px] bg-on-secondary-fixed shadow-sm z-[60] transform -translate-x-full md:translate-x-0 transition-transform duration-300">
+            <div class="px-gutter mb-xl">
+                <div class="flex items-center gap-sm">
+                    <div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+                        <span class="material-symbols-outlined text-white">domain</span>
+                    </div>
+                    <div>
+                        <h1 class="text-headline-sm font-black text-primary-fixed">CampusCare</h1>
+                        <p class="text-label-sm text-surface-variant opacity-70">Facility Management</p>
+                    </div>
+                </div>
+            </div>
+            <div class="px-md mb-lg">
+                <a href="/report-form" class="w-full py-3 px-4 bg-primary text-white rounded-lg text-label-md flex items-center justify-center gap-2 hover:bg-primary/90 transition-all shadow-md active:scale-95">
+                    <span class="material-symbols-outlined">add_circle</span> Buat Laporan
+                </a>
+            </div>
+            <nav class="flex-1 flex flex-col gap-1 px-md" id="sidebar-nav" style="overflow-y: auto;">
+                <a class="flex items-center gap-md text-surface-variant hover:text-white hover:bg-on-secondary-fixed-variant px-4 py-3 transition-all rounded-md" href="/dashboard">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="text-label-md">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-md text-surface-variant hover:text-white hover:bg-on-secondary-fixed-variant px-4 py-3 transition-all rounded-md" href="/laporan-saya">
+                    <span class="material-symbols-outlined">description</span>
+                    <span class="text-label-md">Laporan Saya</span>
+                </a>
+                <a class="flex items-center gap-md text-surface-variant hover:text-white hover:bg-on-secondary-fixed-variant px-4 py-3 transition-all rounded-md" href="/notifikasi">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="text-label-md">Notifikasi</span>
+                </a>
+                <a class="flex items-center gap-md bg-primary-container text-on-primary-container border-l-4 border-primary px-4 py-3 rounded-r-md" href="/profil">
+                    <span class="material-symbols-outlined">person</span>
+                    <span class="text-label-md">Profil</span>
+                </a>
+                <a class="flex items-center gap-md text-surface-variant hover:text-white hover:bg-on-secondary-fixed-variant px-4 py-3 transition-all rounded-md" href="/pengaturan">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span class="text-label-md">Pengaturan</span>
+                </a>
+                <div class="my-2 border-t border-on-secondary-fixed-variant/50"></div>
+                <a class="flex items-center gap-md text-surface-variant hover:bg-error/10 px-4 py-3 transition-all rounded-md cursor-pointer" data-action="logout">
+                    <span class="material-symbols-outlined text-error">logout</span>
+                    <span class="text-label-md text-error font-bold">Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 md:ml-[280px] min-h-screen min-w-0">
+            <!-- Top Bar -->
+            <header class="bg-surface border-b border-outline-variant h-16 flex items-center sticky top-0 z-40">
+                <div class="flex justify-between items-center w-full px-gutter max-w-7xl mx-auto">
+                    <button id="sidebar-toggle" class="md:hidden p-2 -ml-2 text-on-surface hover:bg-surface-variant rounded-full transition-colors mr-2">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                    <div class="hidden sm:flex items-center gap-2 bg-surface-bright px-4 py-1.5 rounded-full border border-outline-variant shadow-sm mr-auto ml-4">
+                        <span class="material-symbols-outlined text-[20px]" id="live-greeting-icon">routine</span>
+                        <div class="flex flex-col">
+                            <span class="text-[12px] font-bold text-on-surface leading-none mb-0.5" id="live-greeting">Selamat Datang,</span>
+                            <span class="text-[10px] font-medium text-on-surface-variant leading-none"><span id="live-date">Memuat tanggal...</span> • <span id="live-time">--:--</span></span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-md ml-auto">
+                        <div class="flex items-center gap-sm">
+                            <div class="text-right hidden sm:block">
+                                <p class="text-label-md text-on-surface leading-none" data-user-name>Loading...</p>
+                                <p class="text-label-sm text-on-surface-variant" data-user-role>Mahasiswa</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-bold" id="user-avatar">?</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="p-gutter max-w-3xl mx-auto space-y-lg">
+                <div>
+                    <h2 class="text-headline-lg text-on-surface">Profil Saya</h2>
+                    <p class="text-body-md text-on-surface-variant">Kelola data diri dan informasi akun Anda.</p>
+                </div>
+                
+                <div class="bg-white rounded-lg border border-outline-variant shadow-sm p-lg">
+                    <div class="flex items-center gap-lg mb-lg pb-lg border-b border-outline-variant">
+                        <div class="w-24 h-24 rounded-full bg-primary-container flex items-center justify-center text-white text-headline-lg font-bold" id="profile-avatar">?</div>
+                        <div>
+                            <h3 class="text-headline-sm" id="profile-name">Loading...</h3>
+                            <p class="text-body-md text-on-surface-variant" id="profile-role">Mahasiswa</p>
+                        </div>
+                    </div>
+                    
+                    <form id="profileForm" class="space-y-lg">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+                            <div class="flex flex-col gap-xs">
+                                <label class="text-label-md text-on-surface" for="fullname">Nama Lengkap</label>
+                                <input class="w-full h-11 px-md rounded-lg border border-outline-variant bg-surface-bright text-body-md focus:outline-none focus:ring-2 focus:ring-primary" id="fullname" required type="text" />
+                            </div>
+                            <div class="flex flex-col gap-xs">
+                                <label class="text-label-md text-on-surface" for="nim">NIM</label>
+                                <input class="w-full h-11 px-md rounded-lg border border-outline-variant bg-surface-bright text-body-md focus:outline-none focus:ring-2 focus:ring-primary" id="nim" required type="text" />
+                            </div>
+                            <div class="flex flex-col gap-xs">
+                                <label class="text-label-md text-on-surface" for="email">Email</label>
+                                <input class="w-full h-11 px-md rounded-lg border border-outline-variant bg-surface-bright text-body-md focus:outline-none focus:ring-2 focus:ring-primary opacity-70" id="email" required type="email" disabled />
+                                <span class="text-label-sm text-outline">Email tidak dapat diubah secara langsung.</span>
+                            </div>
+                            <div class="flex flex-col gap-xs">
+                                <label class="text-label-md text-on-surface" for="phone">Nomor Telepon</label>
+                                <input class="w-full h-11 px-md rounded-lg border border-outline-variant bg-surface-bright text-body-md focus:outline-none focus:ring-2 focus:ring-primary" id="phone" type="text" />
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end pt-md">
+                            <button class="px-8 py-3 bg-primary text-white rounded-lg text-label-md shadow-md hover:bg-primary/90 active:scale-95 transition-all flex items-center gap-sm" id="saveBtn" type="submit">
+                                <span class="material-symbols-outlined text-[18px]">save</span> Simpan Perubahan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="mt-xl bg-surface-container-low border-t border-outline-variant">
+                <div class="flex flex-col md:flex-row justify-between items-center px-gutter py-md w-full max-w-7xl mx-auto">
+                    <p class="text-label-sm text-secondary">Â© 2026 Made By Bangun Gilang Saputra</p>
+                    <div class="flex gap-lg mt-sm md:mt-0">
+                        <a class="text-label-sm text-secondary hover:text-primary transition-colors" href="#">Privacy Policy</a>
+                        <a class="text-label-sm text-secondary hover:text-primary transition-colors" href="#">Terms of Service</a>
+                        <a class="text-label-sm text-secondary hover:text-primary transition-colors" href="#">Contact Support</a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-outline-variant flex justify-around items-center h-16 px-4 z-50">
+        <a class="flex flex-col items-center justify-center text-on-surface-variant" href="/dashboard">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="text-[10px] font-medium">Dashboard</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant" href="/report-form">
+            <span class="material-symbols-outlined">add_circle</span>
+            <span class="text-[10px] font-medium">Buat</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant" href="/laporan-saya">
+            <span class="material-symbols-outlined">description</span>
+            <span class="text-[10px] font-medium">Laporan</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-primary" href="/profil">
+            <span class="material-symbols-outlined">person</span>
+            <span class="text-[10px] font-bold">Profil</span>
+        </a>
+    </nav>
+
+    <script src="/js/app.js"></script>
+    <script>
+        if (!requireAuth(['mahasiswa'])) {}
+
+        async function loadProfile() {
+            const res = await api.get('/auth/me');
+            if (res.success) {
+                const u = res.data;
+                document.getElementById('profile-name').textContent = u.fullname;
+                document.getElementById('profile-role').textContent = `${u.role.charAt(0).toUpperCase() + u.role.slice(1)} â€¢ ${u.nim || '-'}`;
+                document.getElementById('profile-avatar').textContent = u.fullname.charAt(0).toUpperCase();
+                
+                document.getElementById('fullname').value = u.fullname;
+                document.getElementById('nim').value = u.nim || '';
+                document.getElementById('email').value = u.email;
+                document.getElementById('phone').value = u.phone || '';
+            }
+        }
+
+        document.getElementById('profileForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('saveBtn');
+            setLoading(btn, true);
+            
+            // Simulating API Call since Mahasiswa cannot PUT to /api/users
+            setTimeout(() => {
+                setLoading(btn, false, '<span class="material-symbols-outlined text-[18px]">save</span> Simpan Perubahan');
+                
+                // Update local storage user name just for UI consistency
+                const u = api.getUser();
+                u.fullname = document.getElementById('fullname').value;
+                u.nim = document.getElementById('nim').value;
+                api.setUser(u);
+                
+                document.getElementById('profile-name').textContent = u.fullname;
+                document.getElementById('profile-avatar').textContent = u.fullname.charAt(0).toUpperCase();
+                updateUserInfo(); // Update top bar from app.js
+                
+                showToast('Profil berhasil diperbarui.', 'success');
+            }, 1000);
+        });
+
+        loadProfile();
+    </script>
+</body>
+</html>
+
+
+

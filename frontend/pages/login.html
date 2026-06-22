@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Login - CampusCare</title>
+    <meta name="description" content="Masuk ke CampusCare untuk melaporkan dan memantau kerusakan fasilitas kampus." />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config={theme:{extend:{colors:{'primary':'#004ac6','primary-container':'#2563eb','on-primary':'#ffffff','on-primary-container':'#eeefff','secondary':'#565e74','on-secondary':'#ffffff','on-secondary-container':'#5c647a','error':'#ba1a1a','surface':'#f8f9ff','surface-bright':'#f8f9ff','surface-container-lowest':'#ffffff','on-surface':'#0b1c30','on-surface-variant':'#434655','outline':'#737686','outline-variant':'#c3c6d7','background':'#f8f9ff'},spacing:{md:'1rem',gutter:'1.5rem',xl:'2rem','2xl':'3rem',sm:'0.5rem',xs:'0.25rem',lg:'1.5rem'},fontSize:{'headline-md':['24px',{lineHeight:'32px',fontWeight:'600'}],'label-md':['14px',{lineHeight:'20px',letterSpacing:'0.01em',fontWeight:'500'}],'body-md':['16px',{lineHeight:'24px',fontWeight:'400'}],'body-sm':['14px',{lineHeight:'20px',fontWeight:'400'}],'label-sm':['12px',{lineHeight:'16px',fontWeight:'600'}]}}}}
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F1F5F9; }
+        .login-card { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-gutter">
+    <main class="w-full max-w-[450px]">
+        <div class="login-card bg-surface-container-lowest rounded-lg border border-outline-variant p-xl flex flex-col items-center">
+            <!-- Brand -->
+            <div class="flex flex-col items-center mb-xl">
+                <div class="w-16 h-16 mb-md">
+                    <img alt="CampusCare Logo" class="w-full h-full object-contain" src="/img/logo.png" />
+                </div>
+                <h1 class="text-headline-md text-on-surface">CampusCare</h1>
+                <p class="text-body-sm text-secondary text-center mt-xs">Sistem Manajemen Fasilitas Terpadu</p>
+            </div>
+            <!-- Form -->
+            <form class="w-full space-y-lg" id="loginForm">
+                <div class="flex flex-col gap-xs">
+                    <label class="text-label-md text-on-surface-variant" for="email">Email</label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">mail</span>
+                        <input class="w-full pl-10 pr-md py-3 bg-transparent border border-outline-variant rounded text-body-md focus:outline-none focus:border-2 focus:border-primary-container focus:ring-0 transition-all placeholder:text-outline-variant"
+                            id="email" name="email" placeholder="nama@kampus.ac.id" required type="email" />
+                    </div>
+                </div>
+                <div class="flex flex-col gap-xs">
+                    <div class="flex justify-between items-center">
+                        <label class="text-label-md text-on-surface-variant" for="password">Password</label>
+                    </div>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">lock</span>
+                        <input class="w-full pl-10 pr-12 py-3 bg-transparent border border-outline-variant rounded text-body-md focus:outline-none focus:border-2 focus:border-primary-container focus:ring-0 transition-all placeholder:text-outline-variant"
+                            id="password" name="password" placeholder="••••••••" required type="password" />
+                        <button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface-variant transition-colors"
+                            id="togglePassword" type="button">
+                            <span class="material-symbols-outlined" id="passwordIcon">visibility</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center gap-sm cursor-pointer group">
+                        <div class="relative flex items-center">
+                            <input class="peer appearance-none w-5 h-5 border border-outline-variant rounded checked:bg-primary-container checked:border-primary-container transition-all cursor-pointer" name="remember" type="checkbox" />
+                            <span class="material-symbols-outlined absolute text-white scale-0 peer-checked:scale-100 transition-transform pointer-events-none text-[16px] left-1/2 -translate-x-1/2">check</span>
+                        </div>
+                        <span class="text-label-md text-on-surface-variant group-hover:text-on-surface transition-colors">Remember Me</span>
+                    </label>
+                    <a class="text-label-md text-primary hover:underline transition-all" href="#">Lupa Password</a>
+                </div>
+                <!-- Error message -->
+                <div class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded text-body-sm" id="errorMsg"></div>
+                <!-- Submit -->
+                <button class="w-full bg-primary-container text-on-primary-container text-label-md py-3 rounded-lg shadow-sm hover:opacity-90 active:scale-[0.98] transition-all flex justify-center items-center gap-sm"
+                    id="submitBtn" type="submit">
+                    Masuk
+                </button>
+            </form>
+            <!-- Footer -->
+            <div class="mt-xl text-center">
+                <p class="text-body-sm text-secondary">
+                    Belum punya akun? <a class="text-primary font-semibold hover:underline" href="/register">Daftar</a>
+                </p>
+            </div>
+        </div>
+        <footer class="mt-lg text-center">
+            <p class="text-label-sm text-outline-variant uppercase tracking-wider">© 2026 Made By Bangun Gilang Saputra</p>
+        </footer>
+    </main>
+
+    <script src="/js/app.js"></script>
+    <script>
+        // Redirect if already logged in
+        if (typeof requireGuest === 'function') requireGuest();
+
+        // Password toggle
+        document.getElementById('togglePassword').addEventListener('click', () => {
+            const pwInput = document.getElementById('password');
+            const icon = document.getElementById('passwordIcon');
+            if (pwInput.type === 'password') {
+                pwInput.type = 'text'; icon.innerText = 'visibility_off';
+            } else {
+                pwInput.type = 'password'; icon.innerText = 'visibility';
+            }
+        });
+
+        // Card animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const card = document.querySelector('.login-card');
+            card.style.opacity = '0'; card.style.transform = 'translateY(10px)';
+            setTimeout(() => {
+                card.style.transition = 'all 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+                card.style.opacity = '1'; card.style.transform = 'translateY(0)';
+            }, 100);
+        });
+
+        // Login form submission
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const errorDiv = document.getElementById('errorMsg');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            
+            errorDiv.classList.add('hidden');
+            emailInput.classList.remove('border-red-500', 'focus:border-red-500', 'bg-red-50');
+            passwordInput.classList.remove('border-red-500', 'focus:border-red-500', 'bg-red-50');
+
+            const email = emailInput.value;
+            const password = passwordInput.value;
+
+            // Loading state
+            btn.disabled = true;
+            const origText = btn.innerHTML;
+            btn.innerHTML = '<span class="animate-spin material-symbols-outlined">progress_activity</span> Memproses...';
+
+            const result = await api.post('/auth/login', { email, password });
+
+            if (result.success) {
+                btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Berhasil';
+                btn.classList.replace('bg-primary-container', 'bg-green-600');
+                api.setToken(result.data.token);
+                api.setUser(result.data.user);
+                setTimeout(() => redirectToDashboard(result.data.user.role), 800);
+            } else {
+                errorDiv.innerHTML = `<div class="flex items-center gap-2"><span class="material-symbols-outlined">error</span> ${result.message || 'Login gagal.'}</div>`;
+                errorDiv.classList.remove('hidden');
+                
+                // Visual error state on inputs
+                emailInput.classList.add('border-red-500', 'focus:border-red-500', 'bg-red-50');
+                passwordInput.classList.add('border-red-500', 'focus:border-red-500', 'bg-red-50');
+                
+                // Shake animation for the card
+                const card = document.querySelector('.login-card');
+                card.style.transform = 'translateX(-10px)';
+                setTimeout(() => card.style.transform = 'translateX(10px)', 50);
+                setTimeout(() => card.style.transform = 'translateX(-10px)', 100);
+                setTimeout(() => card.style.transform = 'translateX(10px)', 150);
+                setTimeout(() => card.style.transform = 'translateX(0)', 200);
+
+                btn.disabled = false;
+                btn.innerHTML = origText;
+            }
+        });
+        
+        // Remove error styling when user starts typing again
+        document.getElementById('email').addEventListener('input', function() {
+            this.classList.remove('border-red-500', 'focus:border-red-500', 'bg-red-50');
+            document.getElementById('errorMsg').classList.add('hidden');
+        });
+        document.getElementById('password').addEventListener('input', function() {
+            this.classList.remove('border-red-500', 'focus:border-red-500', 'bg-red-50');
+            document.getElementById('errorMsg').classList.add('hidden');
+        });
+    </script>
+</body>
+</html>

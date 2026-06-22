@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Register - CampusCare</title>
+    <meta name="description" content="Buat akun CampusCare untuk mulai melaporkan kerusakan fasilitas kampus." />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config={theme:{extend:{colors:{'primary':'#004ac6','primary-container':'#2563eb','on-primary':'#ffffff','on-primary-container':'#eeefff','secondary':'#565e74','on-secondary':'#ffffff','error':'#ba1a1a','surface':'#f8f9ff','surface-bright':'#f8f9ff','surface-container-low':'#eff4ff','on-surface':'#0b1c30','on-surface-variant':'#434655','outline':'#737686','outline-variant':'#c3c6d7','background':'#f8f9ff'},spacing:{md:'1rem',gutter:'1.5rem',xl:'2rem','2xl':'3rem',sm:'0.5rem',xs:'0.25rem',lg:'1.5rem'},fontSize:{'headline-md':['24px',{lineHeight:'32px',fontWeight:'600'}],'headline-sm':['20px',{lineHeight:'28px',fontWeight:'600'}],'label-md':['14px',{lineHeight:'20px',letterSpacing:'0.01em',fontWeight:'500'}],'body-md':['16px',{lineHeight:'24px',fontWeight:'400'}],'body-sm':['14px',{lineHeight:'20px',fontWeight:'400'}],'label-sm':['12px',{lineHeight:'16px',fontWeight:'600'}]}}}}
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .form-input-focus:focus { box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+    <main class="flex-grow flex items-center justify-center px-gutter py-2xl relative overflow-hidden">
+        <!-- Decorative Background -->
+        <div class="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
+            <div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-primary blur-[120px]"></div>
+            <div class="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-secondary blur-[120px]"></div>
+        </div>
+        <!-- Registration Card -->
+        <div class="w-full max-w-[640px] bg-white border border-outline-variant rounded-lg shadow-sm z-10 transition-all duration-300 hover:shadow-md">
+            <div class="p-lg md:p-xl">
+                <!-- Header -->
+                <div class="text-center mb-xl">
+                    <h1 class="text-headline-md text-primary mb-xs">CampusCare</h1>
+                    <p class="text-body-md text-on-surface-variant">Buat akun untuk mulai mengelola fasilitas kampus dengan mudah.</p>
+                </div>
+                <!-- Registration Form -->
+                <form class="space-y-lg" id="registrationForm">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+                        <div class="flex flex-col gap-xs">
+                            <label class="text-label-md text-on-surface" for="fullName">Nama Lengkap</label>
+                            <input class="w-full h-11 px-md rounded-lg border border-outline-variant bg-surface-bright text-on-surface text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all form-input-focus"
+                                id="fullName" placeholder="Contoh: Budi Santoso" required type="text" />
+                        </div>
+                        <div class="flex flex-col gap-xs">
+                            <label class="text-label-md text-on-surface" for="nim">NIM</label>
+                            <input class="w-full h-11 px-md rounded-lg border border-outline-variant bg-surface-bright text-on-surface text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all form-input-focus"
+                                id="nim" placeholder="10 digit nomor induk" type="text" />
+                        </div>
+                        <div class="flex flex-col gap-xs">
+                            <label class="text-label-md text-on-surface" for="email">Email</label>
+                            <input class="w-full h-11 px-md rounded-lg border border-outline-variant bg-surface-bright text-on-surface text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all form-input-focus"
+                                id="email" placeholder="nama@mahasiswa.ac.id" required type="email" />
+                        </div>
+                        <div class="flex flex-col gap-xs">
+                            <label class="text-label-md text-on-surface" for="phone">Nomor HP</label>
+                            <input class="w-full h-11 px-md rounded-lg border border-outline-variant bg-surface-bright text-on-surface text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all form-input-focus"
+                                id="phone" placeholder="0812xxxx" type="tel" />
+                        </div>
+                        <div class="flex flex-col gap-xs">
+                            <label class="text-label-md text-on-surface" for="password">Password</label>
+                            <div class="relative">
+                                <input class="w-full h-11 px-md rounded-lg border border-outline-variant bg-surface-bright text-on-surface text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all form-input-focus"
+                                    id="password" placeholder="Minimal 8 karakter" required type="password" />
+                                <button class="absolute right-3 top-2.5 text-outline" type="button" onclick="togglePassword('password')">
+                                    <span class="material-symbols-outlined text-[20px]">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-xs">
+                            <label class="text-label-md text-on-surface" for="confirm_password">Konfirmasi Password</label>
+                            <div class="relative">
+                                <input class="w-full h-11 px-md rounded-lg border border-outline-variant bg-surface-bright text-on-surface text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all form-input-focus"
+                                    id="confirm_password" placeholder="Ulangi password" required type="password" />
+                                <button class="absolute right-3 top-2.5 text-outline" type="button" onclick="togglePassword('confirm_password')">
+                                    <span class="material-symbols-outlined text-[20px]">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Terms -->
+                    <div class="flex items-start gap-md py-sm">
+                        <div class="flex items-center h-5">
+                            <input class="h-4 w-4 rounded border-outline-variant text-primary focus:ring-primary" id="terms" name="terms" required type="checkbox" />
+                        </div>
+                        <label class="text-body-sm text-on-surface-variant" for="terms">
+                            Saya menyetujui <a class="text-primary font-semibold hover:underline" href="#">syarat dan ketentuan</a> serta kebijakan privasi yang berlaku di CampusCare.
+                        </label>
+                    </div>
+                    <!-- Error message -->
+                    <div class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded text-body-sm" id="errorMsg"></div>
+                    <!-- Submit -->
+                    <button class="w-full h-12 bg-primary-container text-on-primary-container text-headline-sm rounded-lg flex items-center justify-center hover:opacity-90 transition-all active:scale-[0.98]"
+                        id="submitBtn" type="submit">
+                        Daftar Sekarang
+                    </button>
+                </form>
+                <div class="mt-xl text-center">
+                    <p class="text-body-md text-on-surface-variant">
+                        Sudah punya akun? <a class="text-primary font-bold hover:underline" href="/login">Masuk di sini</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="w-full py-md px-gutter border-t border-outline-variant bg-surface-container-low flex flex-col md:flex-row justify-between items-center gap-sm">
+        <p class="text-label-sm text-secondary">© 2026 Made By Bangun Gilang Saputra</p>
+        <div class="flex gap-lg">
+            <a class="text-label-sm text-secondary hover:text-primary transition-colors" href="#">Privacy Policy</a>
+            <a class="text-label-sm text-secondary hover:text-primary transition-colors" href="#">Terms of Service</a>
+        </div>
+    </footer>
+
+    <script src="/js/app.js"></script>
+    <script>
+        if (typeof requireGuest === 'function') requireGuest();
+
+        function togglePassword(id) {
+            const input = document.getElementById(id);
+            const icon = input.parentElement.querySelector('.material-symbols-outlined');
+            if (input.type === 'password') { input.type = 'text'; icon.textContent = 'visibility_off'; }
+            else { input.type = 'password'; icon.textContent = 'visibility'; }
+        }
+
+        document.getElementById('registrationForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const errorDiv = document.getElementById('errorMsg');
+            errorDiv.classList.add('hidden');
+
+            const pass = document.getElementById('password').value;
+            const confirm = document.getElementById('confirm_password').value;
+            if (pass !== confirm) {
+                errorDiv.textContent = 'Password dan Konfirmasi Password tidak cocok!';
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+            if (pass.length < 8) {
+                errorDiv.textContent = 'Password minimal 8 karakter!';
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            btn.disabled = true;
+            const origText = btn.innerHTML;
+            btn.innerHTML = '<span class="animate-spin mr-2 material-symbols-outlined">sync</span> Memproses...';
+
+            const result = await api.post('/auth/register', {
+                fullname: document.getElementById('fullName').value,
+                nim: document.getElementById('nim').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                password: pass,
+                confirmPassword: confirm
+            });
+
+            if (result.success) {
+                btn.innerHTML = '<span class="material-symbols-outlined mr-2">check_circle</span> Berhasil!';
+                btn.classList.replace('bg-primary-container', 'bg-green-600');
+                showToast('Pendaftaran berhasil! Silakan login.', 'success');
+                setTimeout(() => window.location.href = '/login', 1500);
+            } else {
+                errorDiv.textContent = result.message || 'Pendaftaran gagal.';
+                errorDiv.classList.remove('hidden');
+                btn.disabled = false;
+                btn.innerHTML = origText;
+            }
+        });
+    </script>
+</body>
+</html>

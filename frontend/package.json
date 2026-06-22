@@ -1,0 +1,13 @@
+{
+  "name": "campuscare-frontend",
+  "version": "1.0.0",
+  "description": "CampusCare Frontend",
+  "scripts": {
+    "build:css": "npx tailwindcss -i ./src/input.css -o ./public/css/style.css --minify",
+    "watch:css": "npx tailwindcss -i ./src/input.css -o ./public/css/style.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.11",
+    "tailwindcss": "^3.4.0"
+  }
+}

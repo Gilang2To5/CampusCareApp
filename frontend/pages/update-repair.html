@@ -1,0 +1,232 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>CampusCare - Update Perbaikan</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config={theme:{extend:{colors:{'primary':'#004ac6','primary-container':'#2563eb','on-primary':'#ffffff','on-primary-container':'#eeefff','secondary':'#565e74','on-secondary-fixed':'#131b2e','on-secondary-fixed-variant':'#3f465c','error':'#ba1a1a','surface':'#f8f9ff','surface-bright':'#f8f9ff','surface-container':'#e5eeff','surface-container-low':'#eff4ff','surface-variant':'#d3e4fe','on-surface':'#0b1c30','on-surface-variant':'#434655','outline':'#737686','outline-variant':'#c3c6d7','primary-fixed':'#dbe1ff','background':'#f8f9ff'},spacing:{md:'1rem',gutter:'1.5rem',xl:'2rem','2xl':'3rem',sm:'0.5rem',xs:'0.25rem',lg:'1.5rem'},fontSize:{'headline-lg':['32px',{lineHeight:'40px',fontWeight:'600'}],'label-md':['14px',{lineHeight:'20px',fontWeight:'500'}],'body-sm':['14px',{lineHeight:'20px',fontWeight:'400'}],'body-md':['16px',{lineHeight:'24px',fontWeight:'400'}],'label-sm':['12px',{lineHeight:'16px',fontWeight:'600'}],'headline-sm':['20px',{lineHeight:'28px',fontWeight:'600'}],'headline-md':['24px',{lineHeight:'32px',fontWeight:'600'}]}}}}
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .drop-zone { border: 2px dashed #c3c6d7; transition: all 0.2s; }
+        .drop-zone:hover, .drop-zone.dragover { border-color: #2563eb; background: rgba(37,99,235,0.05); }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-on-surface">
+    <div class="flex min-h-screen">
+        <aside id="main-sidebar" class="flex flex-col h-screen py-lg fixed left-0 top-0 w-[280px] bg-on-secondary-fixed shadow-sm z-[60] transform -translate-x-full md:translate-x-0 transition-transform duration-300">
+            <div class="px-gutter mb-xl">
+                <div class="flex items-center gap-sm">
+                    <div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-white">domain</span></div>
+                    <div><h1 class="text-headline-sm font-black text-primary-fixed">CampusCare</h1><p class="text-label-sm text-surface-variant opacity-70">Teknisi Portal</p></div>
+                </div>
+            </div>
+            <nav class="flex-1 flex flex-col gap-1 px-md">
+                <a class="flex items-center gap-md text-surface-variant hover:text-white hover:bg-on-secondary-fixed-variant px-4 py-3 transition-all rounded-md" href="/dashboard-teknisi"><span class="material-symbols-outlined">dashboard</span><span class="text-label-md">Dashboard</span></a>
+            </nav>
+        </aside>
+
+        <main class="flex-1 md:ml-[280px] min-h-screen min-w-0">
+            <header class="bg-surface border-b border-outline-variant h-16 flex items-center sticky top-0 z-40">
+                <div class="flex justify-between items-center px-gutter max-w-5xl mx-auto w-full">
+                    <h2 class="text-headline-sm text-on-surface">Update Progress Perbaikan</h2>
+                </div>
+            </header>
+
+            <div class="p-gutter max-w-4xl mx-auto space-y-lg">
+                <!-- Back Navigation -->
+                <div>
+                    <a href="javascript:history.back()" class="inline-flex items-center gap-xs text-on-surface-variant hover:text-primary transition-colors bg-white hover:bg-surface-variant border border-outline-variant px-4 py-2 rounded-full text-label-sm shadow-sm group">
+                        <span class="material-symbols-outlined text-[18px] group-hover:-translate-x-1 transition-transform">arrow_back</span> Kembali ke Daftar Tugas
+                    </a>
+                </div>
+                <!-- Info Ticket -->
+                <div class="bg-white rounded-lg border border-outline-variant p-lg" id="ticket-info">
+                    <div class="animate-pulse flex space-x-4">
+                        <div class="flex-1 space-y-4 py-1">
+                            <div class="h-4 bg-slate-200 rounded w-3/4"></div>
+                            <div class="space-y-2"><div class="h-4 bg-slate-200 rounded"></div><div class="h-4 bg-slate-200 rounded w-5/6"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="combinedForm" class="bg-white rounded-lg border border-outline-variant overflow-hidden">
+                    <div class="p-lg grid grid-cols-1 md:grid-cols-2 gap-xl">
+                        <!-- Update Status Form -->
+                        <div class="space-y-md">
+                            <h3 class="text-headline-sm flex items-center gap-sm">
+                                <span class="material-symbols-outlined text-primary">update</span> Update Status
+                            </h3>
+                            <div class="flex flex-col gap-xs">
+                                <label class="text-label-md text-on-surface">Status Pengerjaan</label>
+                                <select id="statusSelect" class="w-full h-11 px-md rounded-lg border border-outline-variant bg-surface-bright text-body-md focus:outline-none focus:ring-2 focus:ring-primary">
+                                    <option value="Dikerjakan">Dikerjakan</option>
+                                    <option value="Menunggu Sparepart">Menunggu Sparepart</option>
+                                    <option value="Selesai">Selesai (Perbaikan Tuntas)</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-col gap-xs">
+                                <label class="text-label-md text-on-surface">Catatan Teknisi</label>
+                                <textarea id="notesInput" rows="5" class="w-full px-md py-3 rounded-lg border border-outline-variant bg-surface-bright text-body-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Detail apa yang sudah dikerjakan..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Upload Foto Bukti -->
+                        <div class="space-y-md">
+                            <h3 class="text-headline-sm flex items-center gap-sm">
+                                <span class="material-symbols-outlined text-primary">add_a_photo</span> Bukti Perbaikan (Opsional)
+                            </h3>
+                            <div class="flex flex-col gap-xs">
+                                <label class="text-label-md text-on-surface">Jenis Foto</label>
+                                <select id="photoType" class="w-full h-11 px-md rounded-lg border border-outline-variant bg-surface-bright text-body-md focus:outline-none focus:ring-2 focus:ring-primary">
+                                    <option value="after">Setelah Perbaikan (After)</option>
+                                    <option value="before">Proses/Sebelum (Before)</option>
+                                </select>
+                            </div>
+                            <div class="drop-zone rounded-xl p-6 text-center cursor-pointer" onclick="document.getElementById('imageInput').click()">
+                                <span class="material-symbols-outlined text-4xl text-outline-variant mb-2">cloud_upload</span>
+                                <p class="text-body-sm text-on-surface-variant">Klik untuk memilih foto (Max 5MB)</p>
+                                <input type="file" id="imageInput" accept="image/*" class="hidden" />
+                            </div>
+                            <div id="photoPreview" class="hidden w-full aspect-video rounded-lg overflow-hidden border border-outline-variant relative">
+                                <img id="previewImg" class="w-full h-full object-cover" />
+                                <button type="button" id="removePhotoBtn" class="absolute top-2 right-2 w-8 h-8 bg-black/50 hover:bg-black/70 text-white rounded-full flex items-center justify-center transition-colors">
+                                    <span class="material-symbols-outlined text-[18px]">close</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-surface-container-low p-md border-t border-outline-variant flex justify-end">
+                        <button type="submit" id="submitAllBtn" class="px-8 h-12 bg-primary text-white rounded-lg text-label-md hover:bg-primary/90 transition-all flex justify-center items-center gap-2 shadow-sm">
+                            <span class="material-symbols-outlined text-[20px]">save</span> Simpan Perubahan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script>
+        if (!requireAuth(['teknisi'])) {}
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const reportId = urlParams.get('id');
+
+        async function loadTicket() {
+            if (!reportId) {
+                showToast('ID Laporan tidak valid', 'error');
+                return;
+            }
+            const res = await api.get(`/reports/${reportId}`);
+            if (res.success) {
+                const r = res.data;
+                document.getElementById('statusSelect').value = r.status;
+                
+                document.getElementById('ticket-info').innerHTML = `
+                    <div class="flex justify-between items-start mb-md">
+                        <div>
+                            <p class="text-label-sm font-mono text-primary mb-1">${r.ticket_number}</p>
+                            <h2 class="text-headline-md">${r.title}</h2>
+                        </div>
+                        ${getStatusBadge(r.status)}
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-md mt-md pt-md border-t border-outline-variant">
+                        <div><p class="text-label-sm text-on-surface-variant">Kategori</p><p class="text-body-md">${r.category}</p></div>
+                        <div><p class="text-label-sm text-on-surface-variant">Lokasi</p><p class="text-body-md">${r.location}</p></div>
+                        <div><p class="text-label-sm text-on-surface-variant">Ruangan</p><p class="text-body-md">${r.room}</p></div>
+                        <div><p class="text-label-sm text-on-surface-variant">Prioritas</p><p class="text-body-md">${r.priority}</p></div>
+                    </div>
+                    <div class="mt-md"><p class="text-label-sm text-on-surface-variant">Deskripsi Kerusakan:</p><p class="text-body-md">${r.description}</p></div>
+                `;
+            } else {
+                showToast(res.message, 'error');
+            }
+        }
+
+        // Photo Preview Logic
+        const fileInput = document.getElementById('imageInput');
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    document.getElementById('previewImg').src = e.target.result;
+                    document.getElementById('photoPreview').classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('removePhotoBtn').addEventListener('click', () => {
+            fileInput.value = '';
+            document.getElementById('photoPreview').classList.add('hidden');
+        });
+
+        // Combined Submission
+        document.getElementById('combinedForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitAllBtn');
+            const originalContent = btn.innerHTML;
+            
+            const status = document.getElementById('statusSelect').value;
+            const notes = document.getElementById('notesInput').value;
+            const file = fileInput.files[0];
+
+            setLoading(btn, true);
+
+            // 1. Update Status
+            const statusRes = await api.put(`/reports/${reportId}/status`, { status, admin_notes: notes });
+            if (!statusRes.success) {
+                setLoading(btn, false);
+                showToast('Gagal mengupdate status: ' + statusRes.message, 'error');
+                return;
+            }
+
+            // 2. Upload Photo (if selected)
+            if (file) {
+                const formData = new FormData();
+                formData.append('images', file);
+                formData.append('type', document.getElementById('photoType').value);
+                const photoRes = await api.post(`/reports/${reportId}/images`, formData);
+                
+                if (!photoRes.success) {
+                    setLoading(btn, false);
+                    showToast('Status berhasil diupdate, tetapi gagal mengunggah foto: ' + photoRes.message, 'warning');
+                    loadTicket(); // Reload ticket to show status change
+                    return;
+                }
+            }
+
+            // All successful
+            setLoading(btn, false);
+            btn.innerHTML = '<span class="material-symbols-outlined text-[20px]">check_circle</span> Disimpan';
+            btn.classList.replace('bg-primary', 'bg-green-600');
+            
+            showToast('Laporan berhasil diperbarui', 'success');
+            loadTicket();
+            
+            setTimeout(() => {
+                fileInput.value = '';
+                document.getElementById('photoPreview').classList.add('hidden');
+                document.getElementById('notesInput').value = ''; // Optional: clear notes
+                btn.innerHTML = originalContent;
+                btn.classList.replace('bg-green-600', 'bg-primary');
+                
+                // Redirect back to task list after any update
+                window.location.href = '/tugas-saya';
+            }, 2000);
+        });
+
+        loadTicket();
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,248 @@
+﻿<!DOCTYPE html>
+<html class="light" lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>CampusCare - Dashboard Teknisi</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config={theme:{extend:{colors:{'primary':'#004ac6','primary-container':'#2563eb','on-primary':'#ffffff','on-primary-container':'#eeefff','on-primary-fixed':'#00174b','on-primary-fixed-variant':'#003ea8','secondary':'#565e74','secondary-container':'#dae2fd','secondary-fixed':'#dae2fd','on-secondary-fixed':'#131b2e','on-secondary-fixed-variant':'#3f465c','on-secondary-container':'#5c647a','tertiary':'#943700','tertiary-container':'#bc4800','tertiary-fixed':'#ffdbcd','error':'#ba1a1a','surface':'#f8f9ff','surface-bright':'#f8f9ff','surface-dim':'#cbdbf5','surface-container':'#e5eeff','surface-container-low':'#eff4ff','surface-container-high':'#dce9ff','surface-container-highest':'#d3e4fe','surface-container-lowest':'#ffffff','surface-variant':'#d3e4fe','on-surface':'#0b1c30','on-surface-variant':'#434655','on-background':'#0b1c30','outline':'#737686','outline-variant':'#c3c6d7','primary-fixed':'#dbe1ff','primary-fixed-dim':'#b4c5ff','background':'#f8f9ff','inverse-surface':'#213145'},spacing:{md:'1rem',gutter:'1.5rem',xl:'2rem','2xl':'3rem',sm:'0.5rem',xs:'0.25rem',lg:'1.5rem'},fontSize:{'headline-lg':['32px',{lineHeight:'40px',letterSpacing:'-0.01em',fontWeight:'600'}],'label-md':['14px',{lineHeight:'20px',letterSpacing:'0.01em',fontWeight:'500'}],'body-lg':['18px',{lineHeight:'28px',fontWeight:'400'}],'body-sm':['14px',{lineHeight:'20px',fontWeight:'400'}],'body-md':['16px',{lineHeight:'24px',fontWeight:'400'}],'label-sm':['12px',{lineHeight:'16px',fontWeight:'600'}],'display-lg':['48px',{lineHeight:'56px',letterSpacing:'-0.02em',fontWeight:'700'}],'headline-sm':['20px',{lineHeight:'28px',fontWeight:'600'}],'headline-md':['24px',{lineHeight:'32px',fontWeight:'600'}]}}}}
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-on-surface">
+    <div class="flex min-h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside id="main-sidebar" class="flex flex-col h-screen py-lg fixed left-0 top-0 w-[280px] bg-on-secondary-fixed shadow-sm z-[60] transform -translate-x-full md:translate-x-0 transition-transform duration-300">
+            <div class="px-gutter mb-xl">
+                <div class="flex items-center gap-sm">
+                    <div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+                        <span class="material-symbols-outlined text-white">domain</span>
+                    </div>
+                    <div>
+                        <h1 class="text-headline-sm font-black text-primary-fixed">CampusCare</h1>
+                        <p class="text-label-sm text-surface-variant opacity-70">Teknisi Portal</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="flex-1 flex flex-col gap-1 px-md" id="sidebar-nav" style="overflow-y: auto;">
+                <a class="flex items-center gap-md bg-primary-container text-on-primary-container border-l-4 border-primary px-4 py-3 rounded-r-md" href="/dashboard-teknisi">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="text-label-md">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-md text-surface-variant hover:text-white hover:bg-on-secondary-fixed-variant px-4 py-3 transition-all rounded-md" href="/tugas-saya">
+                    <span class="material-symbols-outlined">assignment</span>
+                    <span class="text-label-md">Tugas Saya</span>
+                </a>
+                <a class="flex items-center gap-md text-surface-variant hover:text-white hover:bg-on-secondary-fixed-variant px-4 py-3 transition-all rounded-md" href="/notifikasi-teknisi">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="text-label-md">Notifikasi</span>
+                </a>
+                <a class="flex items-center gap-md text-surface-variant hover:text-white hover:bg-on-secondary-fixed-variant px-4 py-3 transition-all rounded-md" href="/profil-teknisi">
+                    <span class="material-symbols-outlined">person</span>
+                    <span class="text-label-md">Profil</span>
+                </a>
+                <div class="my-2 border-t border-on-secondary-fixed-variant/50"></div>
+                <a class="flex items-center gap-md text-surface-variant hover:bg-error/10 px-4 py-3 transition-all rounded-md cursor-pointer" data-action="logout">
+                    <span class="material-symbols-outlined text-error">logout</span>
+                    <span class="text-label-md text-error font-bold">Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 md:ml-[280px] min-h-screen min-w-0">
+            <!-- Top Bar -->
+            <header class="bg-surface border-b border-outline-variant h-16 flex items-center sticky top-0 z-40">
+                <div class="flex justify-between items-center w-full px-gutter max-w-7xl mx-auto">
+                    <button id="sidebar-toggle" class="md:hidden p-2 -ml-2 text-on-surface hover:bg-surface-variant rounded-full transition-colors mr-2">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                    <div class="hidden sm:flex items-center gap-2 bg-surface-bright px-4 py-1.5 rounded-full border border-outline-variant shadow-sm mr-auto ml-4">
+                        <span class="material-symbols-outlined text-[20px]" id="live-greeting-icon">routine</span>
+                        <div class="flex flex-col">
+                            <span class="text-[12px] font-bold text-on-surface leading-none mb-0.5" id="live-greeting">Selamat Datang,</span>
+                            <span class="text-[10px] font-medium text-on-surface-variant leading-none"><span id="live-date">Memuat tanggal...</span> • <span id="live-time">--:--</span></span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-md ml-auto">
+                        <div class="flex items-center gap-sm">
+                            <div class="text-right hidden sm:block">
+                                <p class="text-label-md text-on-surface leading-none" data-user-name>Loading...</p>
+                                <p class="text-label-sm text-on-surface-variant" data-user-role>Teknisi</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-bold" id="user-avatar">?</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="p-gutter max-w-7xl mx-auto space-y-lg">
+                <div>
+                    <h2 class="text-headline-lg text-on-surface">Dashboard Teknisi</h2>
+                    <p class="text-body-md text-on-surface-variant">Halo <span data-user-name>Teknisi</span>, berikut adalah ringkasan tugas Anda hari ini.</p>
+                </div>
+
+                <!-- Stat Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-md" id="stat-cards">
+                    <div class="bg-white p-lg rounded-lg border border-outline-variant shadow-sm hover:shadow-md transition-shadow hover:-translate-y-0.5 transition-transform">
+                        <div class="flex justify-between items-start mb-md">
+                            <div class="p-2 bg-blue-50 rounded-lg text-primary"><span class="material-symbols-outlined">build</span></div>
+                        </div>
+                        <h3 class="text-label-sm text-on-surface-variant uppercase tracking-wider">Tugas Aktif</h3>
+                        <p class="text-display-lg mt-xs" id="active-tasks">0</p>
+                    </div>
+                    <div class="bg-white p-lg rounded-lg border border-outline-variant shadow-sm hover:shadow-md transition-shadow hover:-translate-y-0.5 transition-transform">
+                        <div class="flex justify-between items-start mb-md">
+                            <div class="p-2 bg-orange-50 rounded-lg text-tertiary"><span class="material-symbols-outlined">today</span></div>
+                        </div>
+                        <h3 class="text-label-sm text-on-surface-variant uppercase tracking-wider">Diperbarui Hari Ini</h3>
+                        <p class="text-display-lg mt-xs" id="today-tasks">0</p>
+                    </div>
+                    <div class="bg-white p-lg rounded-lg border border-outline-variant shadow-sm hover:shadow-md transition-shadow hover:-translate-y-0.5 transition-transform">
+                        <div class="flex justify-between items-start mb-md">
+                            <div class="p-2 bg-green-100 rounded-lg text-green-700"><span class="material-symbols-outlined">task_alt</span></div>
+                        </div>
+                        <h3 class="text-label-sm text-on-surface-variant uppercase tracking-wider">Total Selesai</h3>
+                        <p class="text-display-lg mt-xs" id="completed-tasks">0</p>
+                    </div>
+                </div>
+
+                <!-- Task List -->
+                <div class="bg-white rounded-lg border border-outline-variant shadow-sm overflow-hidden">
+                    <div class="px-lg py-md border-b border-outline-variant flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-surface-container-low">
+                        <h3 class="text-headline-sm flex items-center gap-sm">
+                            <span class="material-symbols-outlined text-primary">assignment_ind</span> Tugas Saya
+                        </h3>
+                        <div class="flex gap-2 w-full md:w-auto">
+                            <select id="statusFilter" class="w-full md:w-auto text-body-sm rounded border-outline-variant h-9 pl-3 pr-10">
+                                <option value="">Semua Status</option>
+                                <option value="Ditugaskan">Ditugaskan</option>
+                                <option value="Dikerjakan">Dikerjakan</option>
+                                <option value="Menunggu Sparepart">Menunggu Sparepart</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-surface-bright border-b border-outline-variant">
+                                <tr>
+                                    <th class="px-lg py-md text-label-sm text-on-surface-variant uppercase">Tiket</th>
+                                    <th class="px-lg py-md text-label-sm text-on-surface-variant uppercase">Judul & Lokasi</th>
+                                    <th class="px-lg py-md text-label-sm text-on-surface-variant uppercase">Prioritas</th>
+                                    <th class="px-lg py-md text-label-sm text-on-surface-variant uppercase">Status</th>
+                                    <th class="px-lg py-md text-label-sm text-on-surface-variant uppercase text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-outline-variant" id="tasks-table">
+                                <tr>
+                                    <td colspan="5" class="px-lg py-12 text-center text-on-surface-variant">
+                                        <span class="material-symbols-outlined text-4xl mb-2 block animate-spin">progress_activity</span>
+                                        Memuat tugas...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <footer class="mt-xl bg-surface-container-low border-t border-outline-variant">
+                <div class="flex flex-col md:flex-row justify-between items-center px-gutter py-md w-full max-w-7xl mx-auto">
+                    <p class="text-label-sm text-secondary">Â© 2026 Made By Bangun Gilang Saputra</p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Mobile Nav -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-outline-variant flex justify-around items-center h-16 px-4 z-50">
+        <a class="flex flex-col items-center justify-center text-primary" href="/dashboard-teknisi">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="text-[10px] font-bold">Dashboard</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant" href="/tugas-saya">
+            <span class="material-symbols-outlined">assignment</span>
+            <span class="text-[10px] font-medium">Tugas</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant" href="/profil-teknisi">
+            <span class="material-symbols-outlined">person</span>
+            <span class="text-[10px] font-medium">Profil</span>
+        </a>
+    </nav>
+
+    <script src="/js/app.js"></script>
+    <script>
+        if (!requireAuth(['teknisi'])) {}
+
+        const user = api.getUser();
+        if (user) {
+            const avatarEl = document.getElementById('user-avatar');
+            avatarEl.textContent = user.fullname ? user.fullname.charAt(0).toUpperCase() : 'T';
+        }
+
+        async function loadDashboard() {
+            // Load stats
+            const statsRes = await api.get('/reports/technician-stats');
+            if (statsRes.success) {
+                document.getElementById('active-tasks').textContent = String(statsRes.data.active).padStart(2, '0');
+                document.getElementById('today-tasks').textContent = String(statsRes.data.today).padStart(2, '0');
+                document.getElementById('completed-tasks').textContent = String(statsRes.data.completed).padStart(2, '0');
+            }
+
+            // Load Tasks
+            fetchTasks();
+        }
+
+        async function fetchTasks() {
+            const status = document.getElementById('statusFilter').value;
+            const query = status ? `?status=${status}` : '';
+            const res = await api.get(`/reports${query}`);
+            
+            const tbody = document.getElementById('tasks-table');
+            if (res.success) {
+                if (res.data.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="5" class="px-lg py-12 text-center text-on-surface-variant">
+                        <span class="material-symbols-outlined text-4xl mb-2 block">task</span>
+                        Tidak ada tugas saat ini.
+                    </td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = res.data.map(r => `
+                    <tr class="hover:bg-surface-bright transition-colors group">
+                        <td class="px-lg py-md text-label-md font-mono text-primary">${r.ticket_number}</td>
+                        <td class="px-lg py-md">
+                            <div class="text-body-md font-medium text-on-surface">${r.title}</div>
+                            <div class="text-body-sm text-on-surface-variant flex items-center gap-1 mt-1">
+                                <span class="material-symbols-outlined text-[14px]">location_on</span> ${r.location} - ${r.room}
+                            </div>
+                        </td>
+                        <td class="px-lg py-md">${getPriorityBadge(r.priority)}</td>
+                        <td class="px-lg py-md">${getStatusBadge(r.status)}</td>
+                        <td class="px-lg py-md text-right">
+                            <a href="/update-repair?id=${r.id}" class="inline-flex items-center justify-center bg-primary-container text-white px-4 py-2 rounded-lg text-label-md hover:opacity-90 transition-opacity">
+                                Update
+                            </a>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        document.getElementById('statusFilter').addEventListener('change', fetchTasks);
+        loadDashboard();
+    </script>
+</body>
+</html>
+
+
+
+
+

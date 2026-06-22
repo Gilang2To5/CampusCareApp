@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>CampusCare - Sistem Pelaporan Fasilitas Kampus</title>
+    <meta name="description" content="CampusCare - Sistem pelaporan dan monitoring kerusakan fasilitas kampus modern. Laporkan kerusakan, pantau perbaikan secara real-time." />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#004ac6', 'primary-container': '#2563eb', 'on-primary': '#ffffff',
+                        'on-primary-container': '#eeefff', 'on-primary-fixed': '#00174b', 'on-primary-fixed-variant': '#003ea8',
+                        'secondary': '#565e74', 'secondary-container': '#dae2fd', 'on-secondary': '#ffffff',
+                        'on-secondary-container': '#5c647a', 'on-secondary-fixed': '#131b2e', 'on-secondary-fixed-variant': '#3f465c',
+                        'tertiary': '#943700', 'tertiary-container': '#bc4800', 'on-tertiary': '#ffffff',
+                        'on-tertiary-container': '#ffede6', 'error': '#ba1a1a', 'error-container': '#ffdad6',
+                        'on-error': '#ffffff', 'on-error-container': '#93000a',
+                        'surface': '#f8f9ff', 'surface-bright': '#f8f9ff', 'surface-dim': '#cbdbf5',
+                        'surface-container': '#e5eeff', 'surface-container-low': '#eff4ff',
+                        'surface-container-high': '#dce9ff', 'surface-container-highest': '#d3e4fe',
+                        'surface-container-lowest': '#ffffff', 'surface-variant': '#d3e4fe',
+                        'on-surface': '#0b1c30', 'on-surface-variant': '#434655', 'on-background': '#0b1c30',
+                        'outline': '#737686', 'outline-variant': '#c3c6d7',
+                        'primary-fixed': '#dbe1ff', 'primary-fixed-dim': '#b4c5ff',
+                        'secondary-fixed': '#dae2fd', 'secondary-fixed-dim': '#bec6e0',
+                        'tertiary-fixed': '#ffdbcd', 'tertiary-fixed-dim': '#ffb596',
+                        'inverse-surface': '#213145', 'inverse-on-surface': '#eaf1ff', 'inverse-primary': '#b4c5ff',
+                        'surface-tint': '#0053db', 'background': '#f8f9ff',
+                    },
+                    spacing: { md: '1rem', gutter: '1.5rem', xl: '2rem', '2xl': '3rem', sm: '0.5rem', xs: '0.25rem', lg: '1.5rem' },
+                    fontSize: {
+                        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.01em', fontWeight: '600' }],
+                        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+                        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+                        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+                        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+                        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+                        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '700' }],
+                        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+                        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9ff; }
+        .glass-card { background: rgba(255,255,255,0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.3); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="text-on-surface">
+    <!-- Navigation -->
+    <nav class="fixed top-0 z-50 w-full bg-surface/80 backdrop-blur-md border-b border-outline-variant" id="main-nav">
+        <div class="flex justify-between items-center w-full px-gutter max-w-7xl mx-auto h-16">
+            <div class="flex items-center gap-sm">
+                <img alt="CampusCare Logo" class="w-8 h-8 object-contain" src="/img/logo.png" />
+                <span class="font-bold text-headline-md text-primary">CampusCare</span>
+            </div>
+            <div class="hidden md:flex items-center gap-xl">
+                <a class="text-label-md text-primary font-bold border-b-2 border-primary" href="#home">Home</a>
+                <a class="text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#features">Features</a>
+                <a class="text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#how-it-works">How It Works</a>
+                <a class="text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#statistics">Statistics</a>
+                <a class="text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#about">About</a>
+            </div>
+            <div class="flex items-center gap-2 md:gap-md">
+                <div class="hidden md:flex items-center gap-md">
+                    <a href="/login" class="text-label-md px-4 py-2 text-primary hover:opacity-80 transition-opacity">Log In</a>
+                    <a href="/register" class="text-label-md px-5 py-2.5 bg-primary text-white rounded-lg shadow-sm hover:shadow-md transition-all active:scale-95">Register</a>
+                </div>
+                <button class="md:hidden flex items-center justify-center w-10 h-10 rounded-full hover:bg-primary/10 text-primary transition-colors" id="mobile-menu-btn">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden" id="home">
+        <div class="absolute inset-0 -z-10 opacity-40">
+            <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 blur-[120px] rounded-full -mr-48 -mt-48"></div>
+            <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-secondary/5 blur-[80px] rounded-full -ml-32 -mb-32"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-gutter grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div class="space-y-lg">
+                <div class="inline-flex items-center gap-sm px-3 py-1 bg-primary/10 text-primary rounded-full">
+                    <span class="material-symbols-outlined text-[18px]">verified</span>
+                    <span class="text-label-sm uppercase tracking-wider">Smart Campus Infrastructure</span>
+                </div>
+                <h1 class="text-display-lg text-on-background leading-tight md:text-5xl lg:text-6xl">
+                    Laporkan Kerusakan Kampus Dalam <span class="text-primary italic">Hitungan Detik</span>
+                </h1>
+                <p class="text-body-lg text-on-surface-variant max-w-xl">
+                    Sistem pelaporan dan monitoring fasilitas kampus modern. Tangani masalah infrastruktur lebih cepat dengan transparansi penuh untuk seluruh sivitas akademika.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-md pt-md">
+                    <a href="/register" class="flex items-center justify-center gap-sm px-8 py-4 bg-primary text-white text-label-md rounded-xl shadow-lg hover:shadow-primary/20 hover:-translate-y-0.5 transition-all">
+                        <span>Mulai Buat Laporan</span>
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                    <a href="#how-it-works" class="flex items-center justify-center gap-sm px-8 py-4 bg-white border border-outline-variant text-on-surface text-label-md rounded-xl hover:bg-surface-container-low transition-all">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+                        <span>Pelajari Lebih Lanjut</span>
+                    </a>
+                </div>
+            </div>
+            <div class="relative group hidden md:block">
+                <div class="absolute -inset-4 bg-primary/10 rounded-[40px] rotate-3 group-hover:rotate-1 transition-transform"></div>
+                <div class="relative rounded-[32px] overflow-hidden shadow-2xl border border-white/40 bg-gradient-to-br from-primary/5 to-primary/20 p-12 flex items-center justify-center min-h-[400px]">
+                    <div class="text-center space-y-4">
+                        <span class="material-symbols-outlined text-primary text-8xl">apartment</span>
+                        <p class="text-headline-md text-primary font-bold">CampusCare</p>
+                        <p class="text-body-sm text-on-surface-variant">Smart Facility Management</p>
+                    </div>
+                    <div class="absolute bottom-6 left-6 p-4 glass-card rounded-2xl shadow-xl animate-bounce">
+                        <div class="flex items-center gap-md">
+                            <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white">
+                                <span class="material-symbols-outlined">bolt</span>
+                            </div>
+                            <div>
+                                <div class="text-label-md text-on-surface">Urgensi Tinggi</div>
+                                <div class="text-label-sm text-on-surface-variant">Laporan Diproses</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Statistics Section -->
+    <section class="py-20 bg-surface-container-low" id="statistics">
+        <div class="max-w-7xl mx-auto px-gutter">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+                <div class="bg-white p-8 rounded-2xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow group">
+                    <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-md group-hover:bg-primary group-hover:text-white transition-colors">
+                        <span class="material-symbols-outlined">assignment</span>
+                    </div>
+                    <div class="text-headline-lg text-on-background mb-1" id="stat-total">0</div>
+                    <div class="text-label-md text-on-surface-variant uppercase tracking-wider">Total Laporan</div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow group">
+                    <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center text-green-700 mb-md group-hover:bg-green-600 group-hover:text-white transition-colors">
+                        <span class="material-symbols-outlined">task_alt</span>
+                    </div>
+                    <div class="text-headline-lg text-on-background mb-1" id="stat-completed">0</div>
+                    <div class="text-label-md text-on-surface-variant uppercase tracking-wider">Laporan Selesai</div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow group">
+                    <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center text-yellow-700 mb-md group-hover:bg-yellow-500 group-hover:text-white transition-colors">
+                        <span class="material-symbols-outlined">engineering</span>
+                    </div>
+                    <div class="text-headline-lg text-on-background mb-1" id="stat-active">0</div>
+                    <div class="text-label-md text-on-surface-variant uppercase tracking-wider">Laporan Diproses</div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow group">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-700 mb-md group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <span class="material-symbols-outlined">group</span>
+                    </div>
+                    <div class="text-headline-lg text-on-background mb-1" id="stat-technicians">0</div>
+                    <div class="text-label-md text-on-surface-variant uppercase tracking-wider">Teknisi Aktif</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-24" id="features">
+        <div class="max-w-7xl mx-auto px-gutter">
+            <div class="text-center mb-16 space-y-md">
+                <h2 class="text-headline-lg text-on-background md:text-4xl">Teknologi Untuk Kenyamanan Belajar</h2>
+                <p class="text-body-md text-on-surface-variant max-w-2xl mx-auto">CampusCare mengintegrasikan sistem pelaporan cerdas dengan manajemen tim teknis untuk hasil yang lebih cepat.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                <div class="md:col-span-2 bg-white rounded-3xl p-gutter border border-outline-variant flex flex-col md:flex-row gap-lg overflow-hidden group">
+                    <div class="flex-1 space-y-md">
+                        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+                            <span class="material-symbols-outlined">location_on</span>
+                        </div>
+                        <h3 class="text-headline-sm">Pemetaan Lokasi Presisi</h3>
+                        <p class="text-body-md text-on-surface-variant">Lapor kerusakan dengan titik lokasi gedung dan ruangan yang akurat untuk memudahkan tim teknis menemukan masalah.</p>
+                    </div>
+                    <div class="flex-1 flex items-center justify-center bg-gradient-to-br from-primary/5 to-primary/15 rounded-2xl min-h-[200px]">
+                        <span class="material-symbols-outlined text-primary text-7xl opacity-30">map</span>
+                    </div>
+                </div>
+                <div class="bg-on-background text-white rounded-3xl p-gutter flex flex-col justify-between group hover:bg-on-background/95 transition-colors">
+                    <div class="space-y-md">
+                        <div class="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center text-primary-fixed">
+                            <span class="material-symbols-outlined">notifications_active</span>
+                        </div>
+                        <h3 class="text-headline-sm text-primary-fixed">Notifikasi Real-time</h3>
+                        <p class="text-body-md text-surface-variant">Dapatkan update langsung setiap kali ada progres pada laporan Anda.</p>
+                    </div>
+                    <div class="mt-lg flex justify-end">
+                        <span class="material-symbols-outlined text-6xl opacity-10 group-hover:opacity-30 transition-opacity">campaign</span>
+                    </div>
+                </div>
+                <div class="bg-primary/5 rounded-3xl p-gutter border border-primary/10 flex flex-col gap-lg group">
+                    <div class="flex justify-center">
+                        <div class="p-6 bg-white rounded-2xl shadow-xl group-hover:-translate-y-2 transition-transform">
+                            <span class="material-symbols-outlined text-primary text-5xl">monitoring</span>
+                        </div>
+                    </div>
+                    <div class="space-y-sm text-center">
+                        <h3 class="text-headline-sm">Analitik Admin</h3>
+                        <p class="text-body-sm text-on-surface-variant">Dashboard komprehensif bagi rektorat untuk memantau performa pemeliharaan aset kampus secara berkala.</p>
+                    </div>
+                </div>
+                <div class="md:col-span-2 bg-white rounded-3xl p-gutter border border-outline-variant flex flex-col-reverse md:flex-row gap-lg overflow-hidden group">
+                    <div class="flex-1 flex items-center justify-center bg-gradient-to-br from-secondary/5 to-secondary/15 rounded-2xl min-h-[200px]">
+                        <span class="material-symbols-outlined text-secondary text-7xl opacity-30">groups</span>
+                    </div>
+                    <div class="flex-1 space-y-md">
+                        <div class="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center text-white">
+                            <span class="material-symbols-outlined">group</span>
+                        </div>
+                        <h3 class="text-headline-sm">Kolaborasi Tim</h3>
+                        <p class="text-body-md text-on-surface-variant">Delegasikan tugas secara otomatis kepada teknisi yang tersedia berdasarkan keahlian dan beban kerja saat ini.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-24 bg-surface-container-low" id="how-it-works">
+        <div class="max-w-7xl mx-auto px-gutter">
+            <div class="text-center mb-16 space-y-md">
+                <h2 class="text-headline-lg text-on-background md:text-4xl">Cara Kerja CampusCare</h2>
+                <p class="text-body-md text-on-surface-variant max-w-2xl mx-auto">Proses pelaporan yang sederhana dan transparan untuk seluruh sivitas akademika.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="text-center space-y-4">
+                    <div class="w-16 h-16 mx-auto bg-primary text-white rounded-2xl flex items-center justify-center text-2xl font-bold shadow-lg">1</div>
+                    <h3 class="text-headline-sm">Laporkan</h3>
+                    <p class="text-body-sm text-on-surface-variant">Mahasiswa membuat laporan kerusakan dengan foto dan lokasi detail.</p>
+                </div>
+                <div class="text-center space-y-4">
+                    <div class="w-16 h-16 mx-auto bg-primary/80 text-white rounded-2xl flex items-center justify-center text-2xl font-bold shadow-lg">2</div>
+                    <h3 class="text-headline-sm">Verifikasi</h3>
+                    <p class="text-body-sm text-on-surface-variant">Admin menerima dan memverifikasi laporan kemudian menugaskan teknisi.</p>
+                </div>
+                <div class="text-center space-y-4">
+                    <div class="w-16 h-16 mx-auto bg-primary/60 text-white rounded-2xl flex items-center justify-center text-2xl font-bold shadow-lg">3</div>
+                    <h3 class="text-headline-sm">Perbaiki</h3>
+                    <p class="text-body-sm text-on-surface-variant">Teknisi menangani kerusakan dan mengupdate progres secara real-time.</p>
+                </div>
+                <div class="text-center space-y-4">
+                    <div class="w-16 h-16 mx-auto bg-green-600 text-white rounded-2xl flex items-center justify-center text-2xl font-bold shadow-lg">4</div>
+                    <h3 class="text-headline-sm">Selesai</h3>
+                    <p class="text-body-sm text-on-surface-variant">Laporan ditutup dan fasilitas kembali berfungsi dengan baik.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-24" id="about">
+        <div class="max-w-4xl mx-auto px-gutter text-center space-y-lg">
+            <h2 class="text-headline-lg text-on-background md:text-4xl">Tentang CampusCare</h2>
+            <p class="text-body-lg text-on-surface-variant">CampusCare adalah platform terpusat untuk melaporkan kerusakan fasilitas kampus, memantau status perbaikan, mengelola teknisi, dan menghasilkan laporan statistik. Dibangun untuk menggantikan pelaporan manual melalui WhatsApp dan telepon yang sering menyebabkan laporan hilang, tidak ada tracking, dan sulit mengetahui progres perbaikan.</p>
+            <div class="flex justify-center gap-4 pt-4">
+                <a href="/register" class="px-8 py-4 bg-primary text-white rounded-xl text-label-md shadow-lg hover:shadow-primary/20 hover:-translate-y-0.5 transition-all">Mulai Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-low border-t border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter py-16">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-xl mb-12">
+                <div class="col-span-1 md:col-span-2 space-y-md">
+                    <div class="flex items-center gap-sm">
+                        <img alt="CampusCare Logo" class="w-8 h-8 object-contain" src="/img/logo.png" />
+                        <span class="text-headline-sm font-black text-on-surface">CampusCare</span>
+                    </div>
+                    <p class="text-body-md text-on-surface-variant max-w-sm">Membangun infrastruktur pendidikan yang lebih baik melalui teknologi pelaporan cerdas dan transparan.</p>
+                </div>
+                <div class="space-y-md">
+                    <h4 class="text-label-md font-bold uppercase text-on-surface">Quick Links</h4>
+                    <nav class="flex flex-col gap-sm">
+                        <a class="text-body-sm text-secondary hover:text-primary transition-colors" href="#">Privacy Policy</a>
+                        <a class="text-body-sm text-secondary hover:text-primary transition-colors" href="#">Terms of Service</a>
+                        <a class="text-body-sm text-secondary hover:text-primary transition-colors" href="#">FAQ</a>
+                    </nav>
+                </div>
+                <div class="space-y-md">
+                    <h4 class="text-label-md font-bold uppercase text-on-surface">Contact Support</h4>
+                    <div class="flex flex-col gap-sm">
+                        <a class="flex items-center gap-sm text-body-sm text-secondary hover:text-primary transition-colors" href="mailto:support@campuscare.id">
+                            <span class="material-symbols-outlined text-[18px]">mail</span>
+                            <span>support@campuscare.id</span>
+                        </a>
+                        <a class="flex items-center gap-sm text-body-sm text-secondary hover:text-primary transition-colors" href="tel:+62211234567">
+                            <span class="material-symbols-outlined text-[18px]">call</span>
+                            <span>(021) 1234-5678</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-md">
+                <p class="text-label-sm text-secondary">© 2026 Made By Bangun Gilang Saputra. All rights reserved.</p>
+                <div class="flex items-center gap-sm">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    <span class="text-label-sm text-secondary">All Systems Operational</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu -->
+    <div class="fixed inset-0 z-[60] bg-surface flex flex-col transform translate-x-full transition-transform duration-300" id="mobile-menu">
+        <div class="flex items-center justify-between px-gutter h-16 border-b border-outline-variant bg-surface">
+            <div class="flex items-center gap-sm">
+                <img alt="CampusCare Logo" class="w-8 h-8 object-contain" src="/img/logo.png" />
+                <span class="font-bold text-headline-md text-primary">CampusCare</span>
+            </div>
+            <button class="p-2 flex items-center justify-center w-10 h-10 text-on-surface hover:bg-surface-variant rounded-full transition-colors" id="close-menu-btn">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <div class="flex flex-col px-gutter py-8 gap-lg overflow-y-auto">
+            <a class="text-headline-sm font-semibold text-on-surface flex items-center justify-between border-b border-outline-variant pb-4 hover:text-primary transition-colors" href="#home">Home <span class="material-symbols-outlined text-outline">chevron_right</span></a>
+            <a class="text-headline-sm font-semibold text-on-surface flex items-center justify-between border-b border-outline-variant pb-4 hover:text-primary transition-colors" href="#features">Features <span class="material-symbols-outlined text-outline">chevron_right</span></a>
+            <a class="text-headline-sm font-semibold text-on-surface flex items-center justify-between border-b border-outline-variant pb-4 hover:text-primary transition-colors" href="#how-it-works">How It Works <span class="material-symbols-outlined text-outline">chevron_right</span></a>
+            <a class="text-headline-sm font-semibold text-on-surface flex items-center justify-between border-b border-outline-variant pb-4 hover:text-primary transition-colors" href="#statistics">Statistics <span class="material-symbols-outlined text-outline">chevron_right</span></a>
+            <a class="text-headline-sm font-semibold text-on-surface flex items-center justify-between border-b border-outline-variant pb-4 hover:text-primary transition-colors" href="#about">About <span class="material-symbols-outlined text-outline">chevron_right</span></a>
+            
+            <div class="flex flex-col gap-4 mt-8">
+                <a href="/login" class="w-full py-3.5 border-2 border-primary text-primary rounded-xl font-bold text-center text-label-md hover:bg-primary/5 transition-colors">Log In</a>
+                <a href="/register" class="w-full py-3.5 bg-primary text-white rounded-xl font-bold text-center text-label-md shadow-md hover:shadow-lg transition-all active:scale-95">Register</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const closeBtn = document.getElementById('close-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => menu.classList.remove('translate-x-full'));
+        closeBtn.addEventListener('click', () => menu.classList.add('translate-x-full'));
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => menu.classList.add('translate-x-full'));
+        });
+
+        // Load live statistics
+        async function loadStats() {
+            try {
+                const res = await fetch('/api/analytics/overview');
+                const data = await res.json();
+                if (data.success) {
+                    animateCounter('stat-total', data.data.totalReports);
+                    animateCounter('stat-completed', data.data.completedReports);
+                    animateCounter('stat-active', data.data.activeReports);
+                    animateCounter('stat-technicians', data.data.activeTechnicians);
+                }
+            } catch (e) {
+                // Use fallback values
+                document.getElementById('stat-total').textContent = '0';
+                document.getElementById('stat-completed').textContent = '0';
+                document.getElementById('stat-active').textContent = '0';
+                document.getElementById('stat-technicians').textContent = '0';
+            }
+        }
+
+        function animateCounter(id, target) {
+            const el = document.getElementById(id);
+            let current = 0;
+            const step = Math.max(1, Math.floor(target / 30));
+            const interval = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(interval);
+                }
+                el.textContent = current;
+            }, 30);
+        }
+
+        loadStats();
+    </script>
+</body>
+</html>
